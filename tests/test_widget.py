@@ -52,7 +52,7 @@ def test_widget_layout(width: int, height: int) -> None:
 
 def test_palette(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     path = tmp_path / "palette.conf"
-    monkeypatch.setenv("MUSIC_AESTHETIC_PALETTE", str(path))
+    monkeypatch.setenv("ISAI_PALETTE", str(path))
     path.write_text("background #101010\nforeground #aaaaaa\ncolor14 #ff7755\n")
     theme = ThemeFactory().default()
     assert apply_wallust(theme, None).palette.accent == "#ff7755"
@@ -64,7 +64,7 @@ def test_palette(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_waybar_toggle() -> None:
     config = json.loads(Path("integrations/waybar.json").read_text())
-    assert config["custom/music-aesthetic"]["on-click"] == "music-aesthetic --toggle"
+    assert config["custom/isai"]["on-click"] == "isai --toggle"
 
 
 def test_motion_preserves_line_order_and_color() -> None:

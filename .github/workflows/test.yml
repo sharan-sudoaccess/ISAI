@@ -23,12 +23,12 @@ jobs:
         run: |
           prefix="$(mktemp -d)/test prefix"
           ./install.sh --prefix "$prefix" --check
-          ./install.sh --prefix "$prefix" --wheel dist/music_aesthetic-*.whl
-          "$prefix/bin/music-aesthetic" --languages-demo --check
+          ./install.sh --prefix "$prefix" --wheel dist/isai-*.whl
+          "$prefix/bin/isai" --languages-demo --check
           ./uninstall.sh --prefix "$prefix" --check
           ./uninstall.sh --prefix "$prefix"
-          test ! -L "$prefix/bin/music-aesthetic"
-          test ! -e "$prefix/share/music-aesthetic/venv"
+          test ! -L "$prefix/bin/isai"
+          test ! -e "$prefix/share/isai/venv"
 
   linux-install:
     name: Standalone / ${{ matrix.image }}
@@ -63,15 +63,15 @@ jobs:
           ./install.sh --packages
           ./install.sh --standalone --check
           ./install.sh --standalone
-          app="$HOME/.local/bin/music-aesthetic"
+          app="$HOME/.local/bin/isai"
           "$app" --ui-language ta --private --check
           "$app" --languages-demo --check
           "$app" --export-desktop "$HOME/snippets"
-          for file in music-aesthetic.lua music-aesthetic.conf waybar.json waybar.css; do
+          for file in isai.lua isai.conf waybar.json waybar.css; do
             test -s "$HOME/snippets/$file"
           done
           cd "$HOME"
-          "$HOME/.local/share/music-aesthetic/venv/bin/python" -c 'from renderer.typography import supported, LANGUAGES; assert all(map(supported, LANGUAGES))'
+          "$HOME/.local/share/isai/venv/bin/python" -c 'from renderer.typography import supported, LANGUAGES; assert all(map(supported, LANGUAGES))'
           cd "$GITHUB_WORKSPACE"
           ./uninstall.sh --standalone --check
           ./uninstall.sh --standalone

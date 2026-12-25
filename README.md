@@ -1,30 +1,34 @@
-# Music Aesthetic
+# ISAI · இசை
 
-[![Linux checks](https://github.com/sharan-sudoaccess/music-aesthetic/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/sharan-sudoaccess/music-aesthetic/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/v/release/sharan-sudoaccess/music-aesthetic)](https://github.com/sharan-sudoaccess/music-aesthetic/releases/latest)
+[![Linux checks](https://github.com/sharan-sudoaccess/isai/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/sharan-sudoaccess/isai/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/sharan-sudoaccess/isai)](https://github.com/sharan-sudoaccess/isai/releases/latest)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab)](pyproject.toml)
 [![MIT license](https://img.shields.io/badge/license-MIT-36816d)](LICENSE)
 
-**Follow synchronized lyrics in your Linux terminal.** Play a song in Spotify,
-VLC, or another MPRIS player. Music Aesthetic follows the playback clock,
+**Synchronized lyrics for your Linux terminal.** ISAI takes its name from இசை,
+the Tamil word for music. Play a song in Spotify,
+VLC, or another MPRIS player. ISAI follows the playback clock,
 keeps the current line centered, and picks colors from the album cover.
 
-![Music Aesthetic in Kitty with synchronized captions, sunset artwork and an audio spectrum](docs/screenshots/wide.png)
+![ISAI in Kitty with synchronized captions, sunset artwork and an audio spectrum](docs/screenshots/wide.png)
 
 [Install](#install) · [Connect a player](#connect-a-player) · [Languages](#languages) · [Hyprland and Waybar](#hyprland-and-waybar) · [User guide](docs/guide.md)
 
 ## Install
+
+Already using Music Aesthetic? See the [upgrade guide](docs/guide.md#upgrading-from-music-aesthetic)
+to keep your settings, local lyrics and desktop shortcuts.
 
 Use **Linux and Python 3.12+**. Kitty supports artwork and shaped text.
 Other true-color terminals can display lyrics using their own text renderer.
 
 Choose your system packages for [Arch Linux](docs/dependencies.md#arch-linux),
 [Fedora](docs/dependencies.md#fedora), or [Ubuntu](docs/dependencies.md#ubuntu).
-Then clone the project or extract the [latest source ZIP](https://github.com/sharan-sudoaccess/music-aesthetic/releases/latest/download/music-aesthetic-source.zip).
+Then clone the project or extract the [latest source ZIP](https://github.com/sharan-sudoaccess/isai/releases/latest/download/isai-source.zip).
 
 ```sh
-git clone https://github.com/sharan-sudoaccess/music-aesthetic.git
-cd music-aesthetic
+git clone https://github.com/sharan-sudoaccess/isai.git
+cd isai
 ```
 
 From the source folder, run these commands as your regular desktop user.
@@ -34,8 +38,8 @@ your desktop configuration alone.
 ```sh
 ./install.sh --standalone --check
 ./install.sh --standalone
-~/.local/bin/music-aesthetic --check
-~/.local/bin/music-aesthetic --widget --demo
+~/.local/bin/isai --check
+~/.local/bin/isai --widget --demo
 ```
 
 The demo is silent and offline. Press **Space** to pause, **n** to step
@@ -48,17 +52,17 @@ Start a song, then run this in Kitty to follow Spotify even when another
 app is playing a video.
 
 ```sh
-~/.local/bin/music-aesthetic --widget --player spotify --no-visualizer
+~/.local/bin/isai --widget --player spotify --no-visualizer
 ```
 
 Omit `--player spotify` for automatic selection. Use `playerctl -l` to find
-other player names. Music Aesthetic displays lyrics and sends playback
+other player names. ISAI displays lyrics and sends playback
 commands to your existing player. It includes no music or streaming account.
 
 **Privacy.** On first launch you can turn off online searches and audio
 monitoring. Online lookup can share song details with lyric services.
 The optional CAVA spectrum measures desktop audio across apps. For local
-lyrics only, run `~/.local/bin/music-aesthetic --widget --private`.
+lyrics only, run `~/.local/bin/isai --widget --private`.
 Read about [providers, artwork and storage](docs/guide.md#privacy-and-storage).
 
 ## Languages
@@ -73,15 +77,15 @@ in enhanced LRC files.
 | ![Tamil text wrapped across three lines](docs/screenshots/tamil-wrapped.png) | ![Arabic word highlighting in Kitty](docs/screenshots/rtl.png) |
 
 ```sh
-~/.local/bin/music-aesthetic --widget --tamil-demo --ui-language ta
-~/.local/bin/music-aesthetic --widget --languages-demo
+~/.local/bin/isai --widget --tamil-demo --ui-language ta
+~/.local/bin/isai --widget --languages-demo
 ```
 
 தமிழில் பட்டிகளைக் காண **i** அழுத்தி, **தமிழ்** என்பதைத் தேர்ந்தெடுக்கவும்.
 பாடல் மொழியைத் தேட **/** அழுத்தவும்.
 
 For your own lyrics, put `Artist - Title.lrc` in
-`~/.local/share/music-aesthetic/lyrics/`. You can also provide separately
+`~/.local/share/isai/lyrics/`. You can also provide separately
 timed translations and romanizations. The language preference helps select
 existing lyrics. [Local file naming and timing](docs/guide.md#tamil-and-local-lyrics)
 
@@ -121,12 +125,12 @@ JaKooLit Hyprlang, LinuxBeginnings KoolDots Lua, custom layouts, and rollback.
 ## Contribute
 
 Reports about language rendering and distribution compatibility are especially
-welcome. [Open an issue](https://github.com/sharan-sudoaccess/music-aesthetic/issues/new/choose)
+welcome. [Open an issue](https://github.com/sharan-sudoaccess/isai/issues/new/choose)
 with a synthetic example and your terminal size. Remove account details,
 personal paths, and private track information from screenshots and logs.
 
-[Contributing](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Release notes](https://github.com/sharan-sudoaccess/music-aesthetic/releases) · [MIT license](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Release notes](https://github.com/sharan-sudoaccess/isai/releases) · [MIT license](LICENSE)
 
-Music Aesthetic is an independent project. The demo uses an AI-generated cover
+ISAI is an independent project. The demo uses an AI-generated cover
 and sample captions. Third-party music, lyrics and artwork belong to their
 respective owners.

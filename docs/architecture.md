@@ -1,4 +1,4 @@
-# Music Aesthetic — Complete Software Architecture
+# ISAI — Complete Software Architecture
 
 > Historical design notes. Some interfaces and platform assumptions have changed. See the [user guide](guide.md) for current behavior.
 

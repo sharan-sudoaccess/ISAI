@@ -22,7 +22,7 @@ def test_insert_in_upper_bar_only() -> None:
     result = waybar_config(config, MODULE)
     assert result.startswith("[" + bottom)
     assert "/* Keep this comment */" in result
-    assert '"custom/music-aesthetic", "tray", "network"' in result
+    assert '"custom/isai", "tray", "network"' in result
     with pytest.raises(ValueError):
         waybar_config(result, MODULE)
 

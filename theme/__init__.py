@@ -1,4 +1,4 @@
-"""Music Aesthetic - theme package."""
+"""ISAI - theme package."""
 
 from theme.factory import ThemeFactory
 from theme.model import AnimConfig, FontStyle, Palette, ProgressBarStyle, Theme

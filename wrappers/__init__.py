@@ -1,4 +1,4 @@
-"""Music Aesthetic - wrappers package (external dependency adapters)."""
+"""ISAI - wrappers package (external dependency adapters)."""
 
 from wrappers.base import (
     CacheRepository,

@@ -1,4 +1,4 @@
-"""Exception hierarchy for Music Aesthetic."""
+"""Exception hierarchy for ISAI."""
 
 from __future__ import annotations
 

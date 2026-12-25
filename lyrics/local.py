@@ -13,9 +13,10 @@ def track_path(track: Track, preference: str = "original") -> Path:
     filename = f"{track.artist} - {track.title}".replace("/", "_").replace("\0", "_")
     if preference != "original":
         filename += "." + LANGUAGES[preference].tag
-    return (
-        user_dir("XDG_DATA_HOME", ".local/share") / "music-aesthetic/lyrics" / (filename + ".lrc")
-    )
+    root = user_dir("XDG_DATA_HOME", ".local/share")
+    current = root / "isai/lyrics" / (filename + ".lrc")
+    previous = root / "music-aesthetic/lyrics" / current.name
+    return previous if not current.exists() and previous.is_file() else current
 
 
 def load_local(path: Path) -> Lyrics:

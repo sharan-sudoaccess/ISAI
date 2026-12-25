@@ -59,7 +59,7 @@ class LogManager:
         self.log_dir.mkdir(parents=True, exist_ok=True)
         (self.log_dir / "crash").mkdir(parents=True, exist_ok=True)
 
-        self._logger = logging.getLogger("music_aesthetic")
+        self._logger = logging.getLogger("isai")
         for handler in self._logger.handlers[:]:
             self._logger.removeHandler(handler)
             handler.close()

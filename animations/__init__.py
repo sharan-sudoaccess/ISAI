@@ -1,4 +1,4 @@
-"""Music Aesthetic - animations package."""
+"""ISAI - animations package."""
 
 from animations.easing import Easing
 from animations.engine import Animation, AnimationEngine

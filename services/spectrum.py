@@ -91,7 +91,7 @@ class Spectrum:
             if not self._enabled.wait(0.2):
                 continue
             try:
-                with tempfile.TemporaryDirectory(prefix="music-aesthetic-") as folder:
+                with tempfile.TemporaryDirectory(prefix="isai-") as folder:
                     config = Path(folder) / "spectrum.conf"
                     config.write_text(_CONFIG, encoding="ascii")
                     self._capture(config, stop)

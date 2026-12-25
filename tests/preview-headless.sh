@@ -6,10 +6,10 @@ mkdir "$output"
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 export HOME="$scratch" XDG_CONFIG_HOME="$scratch/.config" XDG_CACHE_HOME="$scratch/.cache"
-unset XDG_DATA_HOME MUSIC_AESTHETIC_PALETTE
+unset XDG_DATA_HOME ISAI_PALETTE MUSIC_AESTHETIC_PALETTE
 unset DISPLAY WAYLAND_DISPLAY KITTY_WINDOW_ID KITTY_LISTEN_ON DBUS_SESSION_BUS_ADDRESS
 export LIBGL_ALWAYS_SOFTWARE=1
-app=$(command -v music-aesthetic)
+app=$(command -v isai)
 count=$(grep -Ec '^\[[0-9]+:' "$(dirname "$0")/../services/languages.lrc")
 xvfb-run -a -n 211 -s '-screen 0 1470x880x24 -nolisten tcp' bash -s -- "$output" "$app" "$count" <<'VIRTUAL'
 set -euo pipefail
@@ -44,8 +44,8 @@ preview() {
         capture setup-ta
         xdotool key Down Left Down Left Return
         wait "$client"
-        grep -q "ui_language: ta" "$HOME/.config/music-aesthetic/preferences.yaml"
-        grep -q "offline: true" "$HOME/.config/music-aesthetic/preferences.yaml"
+        grep -q "ui_language: ta" "$HOME/.config/isai/preferences.yaml"
+        grep -q "offline: true" "$HOME/.config/isai/preferences.yaml"
         return
     fi
     xdotool key space
@@ -108,7 +108,7 @@ preview() {
         xdotool windowsize "$id" 691 605 key Return
         sleep 1
         capture palette-saved
-        test -f "$HOME/.config/music-aesthetic/themes/moon.yaml"
+        test -f "$HOME/.config/isai/themes/moon.yaml"
     elif [[ "$kind" == access ]]; then
         xdotool key s
         capture general

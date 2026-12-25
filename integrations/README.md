@@ -1,13 +1,13 @@
 # Hyprland desktop integration
 
-The widget uses a dedicated Kitty window with class `music-aesthetic`.
+The widget uses a dedicated Kitty window with class `isai`.
 The toggle sends a quit request to the widget on the current Wayland display.
 It leaves ordinary Kitty windows alone. Only one widget runs per user and display.
 
 ## Choose an installation
 
 For a terminal-only installation use `./install.sh --standalone` or
-`./install.sh --prefix "$HOME/Apps/music-aesthetic"`. These modes skip
+`./install.sh --prefix "$HOME/Apps/isai"`. These modes skip
 desktop configuration and reloads. See [standalone setup](../docs/guide.md#install-just-the-app).
 
 For desktop integration, run `./install.sh --check` first. It inspects the
@@ -72,8 +72,8 @@ config="${XDG_CONFIG_HOME:-$HOME/.config}"
   --layout "$config/hypr/waybar/config" --style "$config/hypr/waybar/style.css"
 ```
 
-The installer creates a private environment under `~/.local/share/music-aesthetic`
-and a launcher at `~/.local/bin/music-aesthetic`. Waybar integration needs
+The installer creates a private environment under `~/.local/share/isai`
+and a launcher at `~/.local/bin/isai`. Waybar integration needs
 an editable layout with a `modules-right` array and a stylesheet. If those
 are absent use `--no-waybar` or merge the module manually.
 
@@ -84,12 +84,12 @@ A newer Lua-only compositor cannot validate old Hyprlang. If validation
 is unavailable or you manage a read-only desktop, install with
 `--standalone` and use the manual export below.
 
-Pass `--wheel /path/to/music_aesthetic-VERSION-py3-none-any.whl` to use a local
+Pass `--wheel /path/to/isai-VERSION-py3-none-any.whl` to use a local
 build. Python dependencies must still be available to uv or pip. The wheel,
 source archive and installed environments are separate. Use a wheel made
 from the same release as these scripts.
 
-Originals are backed up under `~/.local/state/music-aesthetic/`. Hyprland
+Originals are backed up under `~/.local/state/isai/`. Hyprland
 is validated before and after editing. An active session reloads Hyprland
 and, when integrated, the current user's Waybar instances. Close the widget and run
 `./uninstall.sh` from the source folder to restore the originals and remove
@@ -104,8 +104,8 @@ The following sections describe manual setup as an alternative to the installer.
 From the project root after installation, run
 
 ```sh
-~/.local/bin/music-aesthetic --toggle --demo
-~/.local/bin/music-aesthetic --toggle
+~/.local/bin/isai --toggle --demo
+~/.local/bin/isai --toggle
 ```
 
 The first command opens the silent preview. The second closes it. Omit
@@ -117,30 +117,30 @@ place of `--toggle` to run directly in an existing terminal.
 Run the following from the project root with your installed command.
 
 ```sh
-~/.local/bin/music-aesthetic --export-desktop dist/desktop
+~/.local/bin/isai --export-desktop dist/desktop
 ```
 
 This creates a new directory containing Lua, legacy Hyprlang, JSON and CSS with absolute paths
 to your installation. Choose another directory if it already exists. Regenerate
 after moving the project or virtual environment. Use the portable examples
-in this directory instead if `music-aesthetic` is on the desktop session PATH.
+in this directory instead if `isai` is on the desktop session PATH.
 
 ## Legacy Hyprland
 
 For a desktop still using [Hyprlang bindings](https://wiki.hypr.land/0.53.0/Configuring/Binds/),
-copy the generated `music-aesthetic.conf` into your Hyprland directory.
+copy the generated `isai.conf` into your Hyprland directory.
 Include it once in a sourced user file, for example
-`source = ~/.config/hypr/music-aesthetic.conf`. Remove this line to undo it.
+`source = ~/.config/hypr/isai.conf`. Remove this line to undo it.
 Use one format only.
 
 ## Hyprland Lua
 
-Copy the generated `music-aesthetic.lua` to `~/.config/hypr/music-aesthetic.lua`.
+Copy the generated `isai.lua` to `~/.config/hypr/isai.lua`.
 Check the bindings for conflicts. On KoolDots remove the pin binding from the manual example. Load the file once from your personal Lua
 configuration, for example in `~/.config/hypr/hyprland.lua`.
 
 ```lua
-dofile(os.getenv("HOME") .. "/.config/hypr/music-aesthetic.lua")
+dofile(os.getenv("HOME") .. "/.config/hypr/isai.lua")
 ```
 
 Check the config with `Hyprland --verify-config -c "$HOME/.config/hypr/hyprland.lua"`.
@@ -155,7 +155,7 @@ To keep Waybar, its mouse controls and the widget on one player, generate
 a fresh set of snippets before following the manual steps below.
 
 ```sh
-music-aesthetic --player spotify --export-desktop dist/desktop-spotify
+isai --player spotify --export-desktop dist/desktop-spotify
 ```
 
 The export writes to a new directory only. Use the resulting JSON, Lua
@@ -165,7 +165,7 @@ The terminal setting `app.player` alone does not change Waybar's player.
 The optional CAVA spectrum reflects all sound on the default output.
 
 Merge the generated `waybar.json` module into the active JSON or JSONC config.
-Add `"custom/music-aesthetic"` to one modules list. Optionally append the
+Add `"custom/isai"` to one modules list. Optionally append the
 contents of `waybar.css` to your stylesheet, then restart Waybar.
 
 The `--waybar` command streams JSON from `playerctl --follow`. Leave the
@@ -187,7 +187,7 @@ To undo, remove the module from the list and delete its JSON and CSS entries.
 For a fresh profile the widget detects either
 `hypr/UserConfigs/kitty-themes/01-Wallust.conf` on KoolDots or
 `kitty/kitty-themes/01-Wallust.conf` on classic setups under your config root. Set
-`MUSIC_AESTHETIC_PALETTE` to another generated Kitty palette if needed.
+`ISAI_PALETTE` to another generated Kitty palette if needed.
 For a configured installation use `--theme wallust` or set `theme.name`
 to `wallust`. The app checks for changes every second and retains the last
 working palette while the file is being rewritten. Use `--theme nord` with `artwork.adaptive` set to false for a

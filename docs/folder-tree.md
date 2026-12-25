@@ -1,9 +1,9 @@
-# Music Aesthetic — Folder Tree (target)
+# ISAI — Folder Tree (target)
 
 > Historical design notes. Some interfaces and platform assumptions have changed. See the [user guide](guide.md) for current behavior.
 
 ```
-music-aesthetic/
+isai/
 ├── main.py                     # Composition root, CLI entry
 ├── benchmark.py                # headless render/FPS/memory benchmark
 ├── pyproject.toml              # packaging + dev tool config

@@ -1,4 +1,4 @@
-"""Music Aesthetic - cache package."""
+"""ISAI - cache package."""
 
 from cache.json_cache import JsonCache
 from cache.keys import KeyBuilder

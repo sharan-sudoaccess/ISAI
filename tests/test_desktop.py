@@ -33,11 +33,11 @@ def test_invalid_metadata_is_idle() -> None:
 def test_export_keeps_existing_files(tmp_path: Path) -> None:
     target = tmp_path / "snippets"
     export_desktop(target)
-    config = json.loads((target / "waybar.json").read_text())["custom/music-aesthetic"]
+    config = json.loads((target / "waybar.json").read_text())["custom/isai"]
     assert config["exec"].endswith("--waybar")
     assert sys.executable in config["on-click"]
     assert config["on-click-middle"].endswith("--toggle-spectrum")
-    assert "window.pin" in (target / "music-aesthetic.lua").read_text()
+    assert "window.pin" in (target / "isai.lua").read_text()
     with pytest.raises(FileExistsError):
         export_desktop(target)
 

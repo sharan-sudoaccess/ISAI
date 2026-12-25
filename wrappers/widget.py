@@ -9,6 +9,7 @@ from pathlib import Path
 
 def endpoint() -> str:
     session = os.environ.get("WAYLAND_DISPLAY", "default")
+    # Share the endpoint with widgets that were open during the rename.
     return "\0music-aesthetic-" + str(os.getuid()) + "-" + session
 
 
@@ -25,9 +26,9 @@ def toggle(args: list[str], *, spectrum: bool = False) -> None:
             "kitty",
             "--detach",
             "--class",
-            "music-aesthetic",
+            "music-aesthetic" if Path(sys.prefix).parent.name == "music-aesthetic" else "isai",
             "--title",
-            "Music Aesthetic",
+            "ISAI",
             "-o",
             "remember_window_size=no",
             "-o",

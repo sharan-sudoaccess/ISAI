@@ -1,4 +1,4 @@
-# Music Aesthetic — Module Dependency Graph
+# ISAI — Module Dependency Graph
 
 > Historical design notes. Some interfaces and platform assumptions have changed. See the [user guide](guide.md) for current behavior.
 

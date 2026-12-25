@@ -1,14 +1,14 @@
 {
-  "custom/music-aesthetic": {
-    "exec": "music-aesthetic --waybar",
+  "custom/isai": {
+    "exec": "isai --waybar",
     "return-type": "json",
     "restart-interval": 5,
     "exec-on-event": false,
     "format": "{}",
     "max-length": 40,
-    "on-click": "music-aesthetic --toggle",
+    "on-click": "isai --toggle",
     "on-click-right": "playerctl play-pause",
-    "on-click-middle": "music-aesthetic --toggle-spectrum",
+    "on-click-middle": "isai --toggle-spectrum",
     "on-scroll-up": "playerctl next",
     "on-scroll-down": "playerctl previous",
     "smooth-scrolling-threshold": 5

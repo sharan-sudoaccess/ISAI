@@ -1,4 +1,4 @@
-# Music Aesthetic roadmap
+# ISAI roadmap
 
 The [user guide](guide.md) documents the current release. These priorities
 are open for discussion. They have no scheduled release dates.

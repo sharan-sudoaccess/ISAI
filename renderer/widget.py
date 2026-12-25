@@ -105,7 +105,7 @@ def widget_frame(
         # At very short heights spend all available rows on the active caption.
         header_rows = 0 if active and height <= 4 and not notice else 1
         if header_rows:
-            put(0, notice or title or "Music Aesthetic", ink, 0, width, center=True, bold=True)
+            put(0, notice or title or "ISAI", ink, 0, width, center=True, bold=True)
         if height > header_rows:
             line = active or message or artist
             block = wrap_active(line, width, cell, lyric_scale, height - header_rows, language)
@@ -186,12 +186,12 @@ def widget_frame(
     title_row = meta_y if wide else meta_y + 2
     if minimal:
         header = "  ·  ".join(item for item in (title, artist) if item)
-        put(1, header or "Music Aesthetic", muted, margin, right, center=True)
+        put(1, header or "ISAI", muted, margin, right, center=True)
     elif full and wide:
-        put(title_row, title or "Music Aesthetic", normal, meta_x, meta_end, bold=True, rows=2)
+        put(title_row, title or "ISAI", normal, meta_x, meta_end, bold=True, rows=2)
         put(title_row + 2, artist or "Waiting for a media player", muted, meta_x, meta_end)
     else:
-        put(title_row, title or "Music Aesthetic", normal, meta_x, meta_end, bold=True)
+        put(title_row, title or "ISAI", normal, meta_x, meta_end, bold=True)
         put(title_row + 1, artist or "Waiting for a media player", muted, meta_x, meta_end)
     if album and not minimal and not (full and wide) and (wide or title_row + 2 < lyric_top - 1):
         put(title_row + 2, album, muted, meta_x, meta_end)

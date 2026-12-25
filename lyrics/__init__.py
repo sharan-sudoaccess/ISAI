@@ -1,4 +1,4 @@
-"""Music Aesthetic - lyrics package."""
+"""ISAI - lyrics package."""
 
 from lyrics.model import LyricLine, Lyrics, PlaybackState, Track
 from lyrics.pipeline import LyricsPipeline

@@ -14,7 +14,7 @@ For text problems, use a short invented caption.
 
 ## Environment
 
-- Music Aesthetic version and installation method
+- ISAI version and installation method
 - Linux distribution and release
 - Terminal, font, and window size in columns and rows
 - Player or demo mode

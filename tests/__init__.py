@@ -1,1 +1,1 @@
-"""Music Aesthetic - tests package."""
+"""ISAI - tests package."""

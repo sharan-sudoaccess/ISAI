@@ -1,7 +1,7 @@
 """Built-in themes.
 
 Each entry maps a name to palette/behavior config. New themes are added here
-(one dict) or as YAML in ``~/.config/music-aesthetic/themes/``, then registered in
+(one dict) or as YAML in ``~/.config/isai/themes/``, then registered in
 ``ThemeFactory``.
 """
 

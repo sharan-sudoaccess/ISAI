@@ -1,4 +1,4 @@
-"""Music Aesthetic - lyrics providers package."""
+"""ISAI - lyrics providers package."""
 
 from providers.base import Provider, SearchResult
 from providers.factory import ProviderFactory

@@ -1,4 +1,4 @@
-"""Inspect or remove only Music Aesthetic lyric entries, without printing track keys."""
+"""Inspect or remove only ISAI lyric entries, without printing track keys."""
 
 import json
 import math

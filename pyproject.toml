@@ -3,8 +3,8 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "music-aesthetic"
-version = "0.19.0"
+name = "isai"
+version = "0.20.0"
 description = "Synchronized lyrics for Linux terminals with MPRIS, multilingual rendering and optional Hyprland integration"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -31,11 +31,12 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sharan-sudoaccess/music-aesthetic"
-Documentation = "https://github.com/sharan-sudoaccess/music-aesthetic/blob/main/docs/guide.md"
-Issues = "https://github.com/sharan-sudoaccess/music-aesthetic/issues"
+Homepage = "https://github.com/sharan-sudoaccess/isai"
+Documentation = "https://github.com/sharan-sudoaccess/isai/blob/main/docs/guide.md"
+Issues = "https://github.com/sharan-sudoaccess/isai/issues"
 
 [project.scripts]
+isai = "main:main"
 music-aesthetic = "main:main"
 
 [tool.setuptools]
@@ -49,7 +50,7 @@ config = ["*.yaml"]
 services = ["after-hours.png", "*.lrc"]
 
 [tool.setuptools.data-files]
-"share/music-aesthetic" = ["integrations/music-aesthetic.lua", "integrations/music-aesthetic.conf", "integrations/waybar.json", "integrations/waybar.css", "integrations/README.md"]
+"share/isai" = ["integrations/isai.lua", "integrations/isai.conf", "integrations/waybar.json", "integrations/waybar.css", "integrations/README.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

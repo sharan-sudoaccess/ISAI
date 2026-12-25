@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Music Aesthetic — Spotify synchronized lyrics for the Kitty terminal.
+"""ISAI (இசை) — synchronized lyrics for Linux terminals.
 
 Entry point / composition root. Wires configuration, wrappers, services, and
 threads with dependency injection, then runs until the user quits.
@@ -28,7 +28,7 @@ from config.access import AccessPolicy
 from config.interface import INTERFACES
 from config.languages import LANGUAGES
 from config.loader import ConfigLoader
-from config.paths import config_home, user_dir
+from config.paths import app_dir, config_home, user_dir
 from config.settings import VISUAL_OPTIONS, Settings, player_name, validate_settings
 from lyrics.local import load_local
 from lyrics.pipeline import LyricsPipeline
@@ -67,16 +67,16 @@ from wrappers.widget import listen, toggle
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_DIR = ROOT / "config"
-ASSETS_DIR = config_home() / "music-aesthetic"
+ASSETS_DIR = app_dir(config_home())
 USER_CONFIG = ASSETS_DIR / "config.yaml"
-CACHE_DIR = user_dir("XDG_CACHE_HOME", ".cache") / "music-aesthetic"
+CACHE_DIR = app_dir(user_dir("XDG_CACHE_HOME", ".cache"))
 
 
 def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="music-aesthetic",
+        prog="isai",
         allow_abbrev=False,
-        description="Spotify synchronized lyrics for the Kitty terminal.",
+        description="ISAI (இசை) — synchronized lyrics for Linux terminals.",
     )
     parser.add_argument("-c", "--config", type=Path, default=USER_CONFIG, help="config file path")
     parser.add_argument(
@@ -181,7 +181,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="confirm --clear-cache or --prune-cache (default is a dry run)",
     )
     parser.add_argument("--demo", action="store_true", help="silent offline preview")
-    parser.add_argument("--version", action="version", version="%(prog)s 0.19.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.20.0")
     local = parser.add_mutually_exclusive_group()
     local.add_argument(
         "--lrc", type=Path, help="load a local timed file for the first track or demo"
@@ -585,7 +585,7 @@ def main(argv: list[str] | None = None) -> int:
                 path = args.import_theme.expanduser()
                 name = args.theme_alias if args.theme_alias is not None else path.stem
                 themes.import_file(path, name)
-                print(f"Imported {name}. Try music-aesthetic --demo --theme {name}")
+                print(f"Imported {name}. Try isai --demo --theme {name}")
             else:
                 if args.theme:
                     theme = themes.load(args.theme)

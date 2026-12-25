@@ -45,7 +45,7 @@ def test_config_target_and_override(
 def test_targeted_desktop_export(tmp_path: Path) -> None:
     target = tmp_path / "desktop"
     assert main(["--export-desktop", str(target), "--player", "spotify"]) == 0
-    module = json.loads((target / "waybar.json").read_text())["custom/music-aesthetic"]
+    module = json.loads((target / "waybar.json").read_text())["custom/isai"]
     for key in (
         "exec",
         "on-click",
@@ -55,8 +55,8 @@ def test_targeted_desktop_export(tmp_path: Path) -> None:
         "on-scroll-down",
     ):
         assert "--player spotify " in module[key]
-    assert "--player spotify --toggle" in (target / "music-aesthetic.lua").read_text()
-    assert "--player spotify --toggle" in (target / "music-aesthetic.conf").read_text()
+    assert "--player spotify --toggle" in (target / "isai.lua").read_text()
+    assert "--player spotify --toggle" in (target / "isai.conf").read_text()
 
 
 def test_targeted_fallback_and_waybar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

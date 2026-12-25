@@ -1,4 +1,4 @@
-"""Music Aesthetic - runtime services package.
+"""ISAI - runtime services package.
 
 Each service owns one runtime responsibility. Polling, lyrics, artwork, and
 animation run on their own threads; the render loop drives the screen. All

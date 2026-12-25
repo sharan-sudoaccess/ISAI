@@ -31,7 +31,7 @@ from wrappers.theme import ThemeWrapper
 @pytest.fixture
 def themes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> ThemeWrapper:
     monkeypatch.setenv("HOME", str(tmp_path))
-    monkeypatch.setenv("MUSIC_AESTHETIC_PALETTE", str(tmp_path / "colors"))
+    monkeypatch.setenv("ISAI_PALETTE", str(tmp_path / "colors"))
     return ThemeWrapper(
         ThemeFactory(), tmp_path / "themes", LogManager(tmp_path / "logs", enabled=False)
     )

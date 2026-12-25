@@ -67,8 +67,8 @@ install.sh
 integrations/README.md
 integrations/__init__.py
 integrations/desktop_setup.py
-integrations/music-aesthetic.conf
-integrations/music-aesthetic.lua
+integrations/isai.conf
+integrations/isai.lua
 integrations/waybar.css
 integrations/waybar.json
 lyrics/__init__.py

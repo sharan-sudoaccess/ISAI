@@ -1,4 +1,4 @@
-"""Music Aesthetic - renderer package."""
+"""ISAI - renderer package."""
 
 from renderer.frame import Cell, Frame, ImagePlacement, Style
 from renderer.layout import Layout

@@ -1,4 +1,4 @@
-"""Music Aesthetic - utils package (shared pure helpers)."""
+"""ISAI - utils package (shared pure helpers)."""
 
 from utils.events import Event, EventBus, EventType
 from utils.log import LogManager

@@ -1,4 +1,4 @@
-# Music Aesthetic — Dependencies
+# ISAI — Dependencies
 
 ## Runtime (pip)
 
@@ -77,7 +77,7 @@ prints a command without executing it. Derivative distributions can have
 different repositories. Review package names before installing.
 
 Run `./install.sh --standalone --check` before installing. Afterward,
-`music-aesthetic --check` reports local features and font coverage.
+`isai --check` reports local features and font coverage.
 A warning identifies an unavailable feature. Checks for a required tool,
 invalid configuration or missing bundled previews return a failure.
 
@@ -117,7 +117,7 @@ its own environment, backup record and launcher under the chosen prefix.
 
 | Path | Default |
 |---|---|
-| config | `~/.config/music-aesthetic/config.yaml` (fallback repo `config/`) |
-| local lyrics | `~/.local/share/music-aesthetic/lyrics/` |
-| cache dir | `~/.cache/music-aesthetic/` |
-| logs | `~/.cache/music-aesthetic/logs/` |
+| config | `~/.config/isai/config.yaml` (fallback repo `config/`) |
+| local lyrics | `~/.local/share/isai/lyrics/` |
+| cache dir | `~/.cache/isai/` |
+| logs | `~/.cache/isai/logs/` |

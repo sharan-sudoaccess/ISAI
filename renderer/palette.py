@@ -235,7 +235,7 @@ class PaletteEditor:
                     p.highlight_bg if row in (y + 2, y + 3) else p.background,
                 )
             put(y, 0, "─" * span, p.border, p.background)
-            put(y + 1, 2, "Music Aesthetic", p.text, p.background, bold=True)
+            put(y + 1, 2, "ISAI", p.text, p.background, bold=True)
             if span >= 34:
                 put(y + 1, span - 13, "●  PREVIEW", p.dim, p.background)
             frame.label(

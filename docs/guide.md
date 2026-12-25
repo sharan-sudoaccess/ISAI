@@ -1,10 +1,36 @@
-# Music Aesthetic user guide
+# ISAI user guide
 
 [Project home](../README.md) · [Controls](#controls) · [Languages](#multilingual-lyrics) · [Settings](#settings) · [Privacy](#privacy-and-storage) · [Troubleshooting](#data-and-troubleshooting)
 
 Paths in this guide use the standard Linux defaults. If you set custom XDG
 directories, see [where your data lives](dependencies.md#paths). Commands
 after installation assume `~/.local/bin` is on your PATH.
+
+## Upgrading from Music Aesthetic
+
+ISAI is the new name for Music Aesthetic. The command is now `isai`.
+If you used the installer, run `./uninstall.sh --check` from this checkout
+with the same prefix options you used before. Review the affected paths.
+If the check passes, run the same command without `--check` to restore
+the original desktop files, then [install ISAI](../README.md#install)
+with your preferred options. For a desktop setup, use the same Hyprland
+and Waybar options as before. If the check reports personal edits, keep
+your files and resolve the differences with the saved backup first.
+
+The installer preserves personal data. ISAI uses the existing
+`~/.config/music-aesthetic/` and `~/.cache/music-aesthetic/` directories
+when their respective `isai` directories are absent. This also applies to
+custom XDG paths. Keep using your existing config directory for new themes
+and settings. ISAI checks `~/.local/share/isai/lyrics/` first for each
+track, then looks in `~/.local/share/music-aesthetic/lyrics/`.
+`ISAI_PALETTE` takes precedence over `MUSIC_AESTHETIC_PALETTE`.
+
+For a Python environment you manage yourself, uninstall the old
+`music-aesthetic` distribution before installing the ISAI wheel. Both
+distributions use the same Python modules. The new wheel includes the old
+command as an alias. Update personal scripts to use `isai` and regenerate
+[manual desktop snippets](../integrations/README.md#generate-local-snippets)
+to use the new window class and Waybar module.
 
 ## Choose your Linux setup
 
@@ -26,27 +52,27 @@ system package manager needs administrator rights. Run the app installer
 as your regular desktop user.
 
 Choose one installation mode per prefix. To test before integrating with a
-desktop, use `./install.sh --prefix "$HOME/Apps/music-aesthetic-test"`.
+desktop, use `./install.sh --prefix "$HOME/Apps/isai-test"`.
 An existing standalone install in the default prefix can use
 [manual snippets](../integrations/README.md#generate-local-snippets).
 
 ## Install just the app
 
 On Linux with Python 3.12 or newer, extract the source ZIP and run these
-commands from its `music-aesthetic` folder. The first checks prerequisites
+commands from its `isai` folder. The first checks prerequisites
 without writing files. The second creates a private Python environment.
 It leaves Hyprland and Waybar alone.
 
 ```sh
 ./install.sh --standalone --check
 ./install.sh --standalone
-~/.local/bin/music-aesthetic --check
-~/.local/bin/music-aesthetic --widget --demo
+~/.local/bin/isai --check
+~/.local/bin/isai --widget --demo
 ```
 
 The silent demo uses bundled captions and artwork. Press `q` to exit.
 For live playback, open Spotify and run
-`~/.local/bin/music-aesthetic --player spotify --widget --no-visualizer`.
+`~/.local/bin/isai --player spotify --widget --no-visualizer`.
 Live mode can send track details to lyrics providers and fetch cover images.
 See [Privacy and storage](#privacy-and-storage) before starting a live session.
 
@@ -55,8 +81,8 @@ download dependencies. For a separate location use `--prefix` with the
 same path for installation and removal. A prefix implies standalone mode.
 
 ```sh
-./install.sh --prefix "$HOME/Apps/music-aesthetic"
-"$HOME/Apps/music-aesthetic/bin/music-aesthetic" --version
+./install.sh --prefix "$HOME/Apps/isai"
+"$HOME/Apps/isai/bin/isai" --version
 ```
 
 Close the app before removal. Keep the source folder for these commands.
@@ -65,7 +91,7 @@ Close the app before removal. Keep the source folder for these commands.
 ./uninstall.sh --standalone --check
 ./uninstall.sh --standalone
 # For a custom location, use this instead
-./uninstall.sh --prefix "$HOME/Apps/music-aesthetic"
+./uninstall.sh --prefix "$HOME/Apps/isai"
 ```
 
 Existing installations are protected from replacement. Installation and
@@ -78,8 +104,8 @@ See [dependencies](dependencies.md) for system packages and
 
 ## Desktop widget
 
-Try a silent preview in the current terminal with `music-aesthetic --widget --demo`.
-Run `music-aesthetic --toggle` to open or close a dedicated Kitty window for
+Try a silent preview in the current terminal with `isai --widget --demo`.
+Run `isai --toggle` to open or close a dedicated Kitty window for
 live playback. The [Hyprland and Waybar guide](../integrations/README.md) includes
 a floating rule, keyboard shortcuts and Wallust setup. Integration is optional.
 
@@ -120,7 +146,7 @@ the welcome screen. Use `--skip-setup` to skip it once on a new profile.
 To revisit the choices without starting playback services, run
 
 ```sh
-music-aesthetic --setup
+isai --setup
 ```
 
 Press **i** in the player or open **Settings → Visuals → Interface**.
@@ -143,8 +169,8 @@ value that Enter will save. Try the Tamil interface with a silent preview
 or connect to the Spotify player.
 
 ```sh
-music-aesthetic --tamil-demo --widget --ui-language ta
-music-aesthetic --widget --player spotify --ui-language ta --language tamil
+isai --tamil-demo --widget --ui-language ta
+isai --widget --player spotify --ui-language ta --language tamil
 ```
 
 ## Multilingual lyrics
@@ -157,13 +183,13 @@ graphics. This works for scripts outside the settings list when suitable
 fonts are installed. Other terminals display native Unicode text and handle
 their own shaping. Terminal mode also keeps the text selectable in Kitty.
 
-Run `music-aesthetic --check` for local sample coverage. To try the silent
+Run `isai --check` for local sample coverage. To try the silent
 preview in Kitty, run one of these commands. Space pauses the preview and
 `n` or `p` moves between examples.
 
 ```sh
-music-aesthetic --widget --languages-demo
-music-aesthetic --widget --languages-demo --language arabic
+isai --widget --languages-demo
+isai --widget --languages-demo --language arabic
 ```
 
 The preview includes two mixed-script lines and 26 language presets.
@@ -176,7 +202,7 @@ The preview includes two mixed-script lines and 26 language presets.
 | Europe and the Americas | English, Spanish, French, German, Portuguese, Italian, Russian |
 
 Press `/` to search languages or start with
-`music-aesthetic --widget --language tamil`. Auto uses recognized LRC tags
+`isai --widget --language tamil`. Auto uses recognized LRC tags
 such as `[language:ja]` and `[lang:zh-TW]` to choose regional glyphs. Shared
 scripts can be ambiguous. Choose Chinese (SC) for Simplified or Chinese (TC)
 for Traditional. A language preference also helps rank provider results
@@ -191,10 +217,10 @@ The app does not translate lyrics or guarantee a match.
 
 ![Tamil preview with enhanced LRC timing in Kitty](screenshots/tamil.png)
 
-Run `music-aesthetic --widget --tamil-demo` inside Kitty. Press `n` three
+Run `isai --widget --tamil-demo` inside Kitty. Press `n` three
 times to see word timing. Press `n` once more to try a longer caption,
 then resize the window. Press `l` to cycle through the alternate captions.
-Use `music-aesthetic --tamil-demo` for the standard layout.
+Use `isai --tamil-demo` for the standard layout.
 
 Wrapping preserves the original timestamps and avoids splitting a Tamil word
 when it can break at a space. Choose the Tamil RAQM option in settings
@@ -203,9 +229,9 @@ to try the earlier renderer.
 [See a narrow window with a three-line caption](screenshots/tamil-wrapped.png).
 
 Try a timestamped UTF-8 file offline with
-`music-aesthetic --widget --demo --lrc ./sample.lrc`. For live playback,
+`isai --widget --demo --lrc ./sample.lrc`. For live playback,
 `--lrc PATH` assigns a file to the first track. To match automatically,
-put files in `~/.local/share/music-aesthetic/lyrics/Artist - Title.lrc`.
+put files in `~/.local/share/isai/lyrics/Artist - Title.lrc`.
 Use the player's exact artist and title, replacing any slash with an
 underscore. A valid local file takes priority over cached or online lyrics.
 With a language selected, the app first looks for the matching tag, such as
@@ -231,8 +257,8 @@ Run the following in Kitty with Spotify open. The second command keeps the
 spectrum off and hides the cover so you can focus on the current line.
 
 ```sh
-music-aesthetic --player spotify --widget --view fullscreen --spectrum-style mirror
-music-aesthetic --player spotify --widget --view minimal --motion off --no-visualizer
+isai --player spotify --widget --view fullscreen --spectrum-style mirror
+isai --player spotify --widget --view minimal --motion off --no-visualizer
 ```
 
 Press `f` to cycle views. **Auto** uses your usual layout. **Fullscreen**
@@ -277,8 +303,8 @@ terminals without Kitty graphics disable the backdrop. The colors of
 saved palettes also work with both animations.
 
 ```sh
-music-aesthetic --player spotify --widget --background aurora --no-visualizer
-music-aesthetic --widget --tamil-demo --language tamil --background tides
+isai --player spotify --widget --background aurora --no-visualizer
+isai --widget --tamil-demo --language tamil --background tides
 ```
 
 ## Live spectrum
@@ -292,7 +318,7 @@ starts CAVA.
 
 Press `v` to stop or start monitoring. Launch with `--no-visualizer` or set
 `visualizer: false` under `app` to start the widget without monitoring.
-For the standard lyrics view, opt in with `music-aesthetic --visualizer`.
+For the standard lyrics view, opt in with `isai --visualizer`.
 If CAVA is unavailable the rest of the interface still works.
 
 ## Quick start
@@ -303,8 +329,8 @@ Use Python 3.12 or newer. Install the [system packages](dependencies.md#linux-to
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
-music-aesthetic --check
-music-aesthetic
+isai --check
+isai
 ```
 
 Start a track in your player. The app listens for MPRIS changes on the
@@ -319,7 +345,7 @@ If you also have a video open, run this in Kitty to keep lyrics and
 playback controls on Spotify and leave audio monitoring off.
 
 ```sh
-music-aesthetic --player spotify --widget --view fullscreen --no-visualizer
+isai --player spotify --widget --view fullscreen --no-visualizer
 ```
 
 Use `playerctl -l` to find another player name. The name is case-sensitive.
@@ -358,14 +384,14 @@ See the [desktop guide](../integrations/README.md#waybar) to target them too.
 | `e` | Open the palette editor |
 | `r` | Reload theme, visual, lyric and privacy settings |
 
-Try `music-aesthetic --theme nord --fps 30` or `music-aesthetic --no-artwork`.
+Try `isai --theme nord --fps 30` or `isai --no-artwork`.
 The latter disables cover and backdrop requests. Lyric shaping stays available.
 
 ## Timing and alternative matches
 
 Press `+` or `-` during playback to move lyrics later or earlier in 100 ms
 steps. The app remembers the delay for this track and duration under
-`~/.config/music-aesthetic/timing/`. Press `0` to remove the override.
+`~/.config/isai/timing/`. Press `0` to remove the override.
 These keys leave playback untouched. Demo, private and custom config sessions
 keep per-song changes in memory only.
 
@@ -391,7 +417,7 @@ Use `--contrast high` at launch or set `visuals.contrast` to `high` or `normal`.
 For still lyrics and artwork with the spectrum off, run
 
 ```sh
-music-aesthetic --player spotify --widget --contrast high --motion off --no-visualizer
+isai --player spotify --widget --contrast high --motion off --no-visualizer
 ```
 
 Press `?` during playback or from a settings row to open
@@ -430,7 +456,7 @@ Press `s` to preview language, renderer, font, size and weight. You can also
 adjust spacing, wrapping, local lyric version, theme, accent, word timing,
 delay and animation speed. Use the arrows or `hjkl`. Esc discards
 edits. Enter saves the displayed settings to
-`~/.config/music-aesthetic/preferences.yaml`. These values override
+`~/.config/isai/preferences.yaml`. These values override
 `config.yaml`. Move the preferences file aside to reset them. With a
 custom `--config PATH`, menu edits apply only to the running session.
 Set **Default delay** for all songs without a timing override. Pinned
@@ -451,8 +477,8 @@ languages also accept a list in YAML, e.g. `language.favorites` with
   still load. See the example YAML for all supported language names.
 
 ```sh
-mkdir -p ~/.config/music-aesthetic
-cp -n config/config.yaml ~/.config/music-aesthetic/config.yaml
+mkdir -p ~/.config/isai
+cp -n config/config.yaml ~/.config/isai/config.yaml
 ```
 
 Edit the copy, or pass a different file with `--config PATH`. See
@@ -517,13 +543,13 @@ From the source folder, try the included [Lagoon theme](../examples/lagoon.yaml)
 in a silent Tamil preview.
 
 ```sh
-music-aesthetic --import-theme examples/lagoon.yaml
-music-aesthetic --theme lagoon --tamil-demo --widget --language tamil
-music-aesthetic --list-themes
-music-aesthetic --theme lagoon --export-theme my-colors.yaml
+isai --import-theme examples/lagoon.yaml
+isai --theme lagoon --tamil-demo --widget --language tamil
+isai --list-themes
+isai --theme lagoon --export-theme my-colors.yaml
 ```
 
-Import creates a new file in `~/.config/music-aesthetic/themes/` and leaves
+Import creates a new file in `~/.config/isai/themes/` and leaves
 your selection unchanged. Use `--as ocean` to supply a different name.
 Start with an ASCII letter or digit and use up to 40 letters, digits,
 hyphens or underscores. Built-in and existing names are reserved.
@@ -543,8 +569,8 @@ The default cover resolution is 384 pixels. If you have an older configuration
 with `artwork.size` set to 120, increase it for sharper artwork.
 
 Choose spotify, apple-music, catppuccin, tokyo-night, gruvbox, nord, dracula
-or minimal. Create `~/.config/music-aesthetic/themes/ocean.yaml` and run
-`music-aesthetic --theme ocean` to try a custom theme based on spotify.
+or minimal. Create `~/.config/isai/themes/ocean.yaml` and run
+`isai --theme ocean` to try a custom theme based on spotify.
 
 ```yaml
 accent: "#75DFD0"
@@ -562,17 +588,17 @@ anim:
 For a live Spotify session using only local files and previously cached lyrics, run
 
 ```sh
-music-aesthetic --player spotify --widget --offline --no-visualizer
+isai --player spotify --widget --offline --no-visualizer
 ```
 
 **Offline** blocks provider searches, downloads and remote covers. Local
-`file://` covers still work. Music Aesthetic continues to follow your player
+`file://` covers still work. ISAI continues to follow your player
 over local MPRIS or playerctl. Spotify controls its own internet connection.
 Use the flag at launch to prevent even the first lookup. Switching later
 cannot recall requests already sent. Loaded lyrics and covers can stay in memory.
 
 **Private** adds stronger session restrictions. Run
-`music-aesthetic --player spotify --widget --private` to use only local lyrics,
+`isai --player spotify --widget --private` to use only local lyrics,
 skip the lyric cache and disable app file logs, crash reports and spectrum
 capture. Existing settings are read. Settings changes and song delays last
 only for the session. Use `--lrc PATH` to supply a file for the first track.
@@ -589,9 +615,9 @@ when its sources change. Command-line restrictions stay in effect on reload.
 ![Privacy settings in the offline demo](screenshots/privacy.png)
 
 ```sh
-music-aesthetic --list-providers
-music-aesthetic --player spotify --providers lrclib,kugou --no-cache
-music-aesthetic --providers none --check
+isai --list-providers
+isai --player spotify --providers lrclib,kugou --no-cache
+isai --providers none --check
 ```
 
 To save offline mode in YAML, set `privacy.offline` to true. Saved menu
@@ -602,18 +628,18 @@ preferences take precedence over the corresponding config keys.
 | Lyrics | After checking local files and the cache, the app tries LRCLIB, Kugou, NetEase, QQ and Musixmatch in order. Requests can include the title, artist and duration. | Set `providers.order` to a shorter list, such as `[lrclib]`. Use `[]` or `--providers none` to disable all lyric services. Choosing **Search providers** can query the whole list even with local lyrics. |
 | Artwork | In graphics mode the app can fetch the cover from the URL supplied by your player. | Set `privacy.remote_artwork` to false for local covers only. Use `--no-artwork` to hide all covers. |
 | Spectrum | The live widget can use CAVA to monitor the default audio output, including other apps. | Start with `--no-visualizer` or set `app.visualizer` to false. Pressing `v` toggles monitoring. |
-| Lyric cache | Provider results are stored under `~/.cache/music-aesthetic/` by language. Entries expire after 30 days by default and are removed when next read. | Set `cache.enabled` to false to skip cache reads and writes. Existing files remain. |
+| Lyric cache | Provider results are stored under `~/.cache/isai/` by language. Entries expire after 30 days by default and are removed when next read. | Set `cache.enabled` to false to skip cache reads and writes. Existing files remain. |
 
 When online, a missing or invalid automatic LRC file can trigger provider lookup. For a
-local-only preview, use `music-aesthetic --demo --lrc ./sample.lrc`.
+local-only preview, use `isai --demo --lrc ./sample.lrc`.
 If you use a Musixmatch key, set `MUSIXMATCH_API_KEY` in the environment.
 
 ### Inspect and clean the lyric cache
 
 ```sh
-music-aesthetic --cache-info
-music-aesthetic --prune-cache
-music-aesthetic --clear-cache --language tamil
+isai --cache-info
+isai --prune-cache
+isai --clear-cache --language tamil
 ```
 
 These commands leave files untouched. Add `--yes` to a prune or clear
@@ -623,10 +649,10 @@ Clear removes all recognized lyric cache files in scope, including broken
 entries. Both skip symlinks, personal LRC files, timing overrides and logs.
 Close running widgets first to avoid repopulating the cache during cleanup.
 
-Logs and crash reports under `~/.cache/music-aesthetic/logs/` can contain
+Logs and crash reports under `~/.cache/isai/logs/` can contain
 private details. Review them before sharing. Upgrading leaves older logs in
 place. Preferences and per-song timing overrides live separately under
-`~/.config/music-aesthetic/`. Uninstalling preserves these files and the cache.
+`~/.config/isai/`. Uninstalling preserves these files and the cache.
 
 ## Data and troubleshooting
 
@@ -643,7 +669,7 @@ place. Preferences and per-song timing overrides live separately under
   It checks demo files and reports optional tools as warnings. Add
   `--playerctl`, `--waybar` or `--toggle` to check the corresponding
   required executable. It does not contact providers or verify playback. Use `--verbose` for debug
-  logs in `~/.cache/music-aesthetic/logs/app.log`.
+  logs in `~/.cache/isai/logs/app.log`.
 
 ## Development
 

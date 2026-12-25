@@ -1,4 +1,4 @@
-"""Music Aesthetic - config package."""
+"""ISAI - config package."""
 
 from config.settings import (
     AppConfig,

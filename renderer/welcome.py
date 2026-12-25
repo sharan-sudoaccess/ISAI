@@ -157,7 +157,7 @@ class Welcome:
         line(top, "Welcome", focus)
         spacious = bottom - top >= 18
         if spacious:
-            line(top + 1, "Choose how Music Aesthetic works for you")
+            line(top + 1, "Choose how ISAI works for you")
         first = top + (4 if spacious else 1)
         stride = 2 if spacious else 1
         values = (

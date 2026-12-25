@@ -2,7 +2,7 @@
 
 TAMIL = {
     "Welcome": "வணக்கம்",
-    "Choose how Music Aesthetic works for you": "உங்கள் விருப்பங்களைத் தேர்ந்தெடுங்கள்",
+    "Choose how ISAI works for you": "உங்கள் விருப்பங்களைத் தேர்ந்தெடுங்கள்",
     "Interface": "திரை மொழி",
     "Lyric language": "பாடல் மொழி",
     "Online lookup": "இணையத் தேடல்",

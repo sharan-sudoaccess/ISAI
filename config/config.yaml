@@ -1,5 +1,5 @@
-# Music Aesthetic user configuration.
-# Copy to ~/.config/music-aesthetic/config.yaml to customise.
+# ISAI user configuration.
+# Copy to ~/.config/isai/config.yaml to customise.
 
 app:
   ui_language: en      # en (English) or ta (தமிழ்), independent of lyrics

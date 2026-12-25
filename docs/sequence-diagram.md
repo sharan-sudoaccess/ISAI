@@ -1,4 +1,4 @@
-# Music Aesthetic — Sequence Diagrams
+# ISAI — Sequence Diagrams
 
 > Historical design notes. Some interfaces and platform assumptions have changed. See the [user guide](guide.md) for current behavior.
 

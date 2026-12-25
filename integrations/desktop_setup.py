@@ -17,9 +17,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path.home()
 PREFIX = HOME / ".local"
-SNIPPETS = ("music-aesthetic.lua", "waybar.css", "waybar.json")
-LEGACY = "music-aesthetic.conf"
-MODULE = "custom/music-aesthetic"
+SNIPPETS = ("isai.lua", "waybar.css", "waybar.json")
+LEGACY = "isai.conf"
+MODULE = "custom/isai"
 PACKAGES = {
     "arch": "pacman -S --needed python python-pip kitty playerctl fontconfig "
     "cairo pango harfbuzz noto-fonts noto-fonts-cjk",
@@ -137,8 +137,8 @@ def waybar_config(text: str, module: str) -> str:
         raise ValueError("Expected a Waybar object or list of bars")
     target = next((i for i, b in enumerate(bars) if b.get("position", "top") == "top"), 0)
     bar = bars[target]
-    if MODULE in clean:
-        raise ValueError("Waybar already references music-aesthetic")
+    if MODULE in clean or "custom/music-aesthetic" in clean:
+        raise ValueError("Waybar already references ISAI or Music Aesthetic")
     if not isinstance(bar.get("modules-right"), list):
         raise ValueError("Need an existing modules-right array in the top bar")
     mask = tokens.sub(lambda m: " " * len(m[0]), clean)
@@ -207,7 +207,7 @@ def reload_desktop(waybar: bool) -> None:
 def check_tools(desktop: bool, reload: bool, waybar: bool = True) -> None:
     """Inspect local prerequisites without creating a venv or contacting a player."""
     if sys.version_info < (3, 12):  # noqa: UP036 - bootstrap runs before package installation
-        raise ValueError("Music Aesthetic needs Python 3.12 or newer")
+        raise ValueError("ISAI needs Python 3.12 or newer")
     print(f"Python {sys.version.split()[0]} at {sys.executable}")
     if shutil.which("uv"):
         print("Environment manager: uv")
@@ -281,15 +281,25 @@ class Installation:
     def __init__(self, prefix: Path = PREFIX, root: Path | None = None) -> None:
         self.root = root or config_root() / "hypr/hyprland.lua"
         prefix = prefix.expanduser().resolve()
-        self.base = prefix / "share/music-aesthetic"
-        self.command = prefix / "bin/music-aesthetic"
-        self.state = prefix / "state/music-aesthetic"
+        # Select the existing record before touching any managed paths.
+        self.previous = (prefix / "state/music-aesthetic/installed.json").is_file()
+        if self.previous and (prefix / "state/isai/installed.json").is_file():
+            raise ValueError("Two installation records found. Check the installation prefix.")
+        name = "music-aesthetic" if self.previous else "isai"
+        self.base = prefix / "share" / name
+        self.command = prefix / "bin" / name
+        self.state = prefix / "state" / name
         self.active = self.state / "installed.json"
         self.env = self.base / "venv"
-        self.binary = self.env / "bin/music-aesthetic"
+        self.binary = self.env / "bin" / name
         self.snippets = self.base / "desktop"
 
     def install(self, sources: list[Path], package: Path, *, check: bool, reload: bool) -> None:
+        if self.previous:
+            raise ValueError(
+                "Music Aesthetic is already installed. Check ./uninstall.sh --check "
+                "with the same prefix before switching to ISAI."
+            )
         desktop = bool(sources)
         waybar = len(sources) == 3
         if len(sources) not in (0, 1, 3):
@@ -297,10 +307,10 @@ class Installation:
         check_tools(desktop, reload, waybar)
         if package != ROOT and (
             not package.is_file()
-            or not package.name.startswith("music_aesthetic-")
+            or not package.name.startswith("isai-")
             or package.suffix != ".whl"
         ):
-            raise ValueError(f"Expected a local music_aesthetic wheel: {package}")
+            raise ValueError(f"Expected a local isai wheel: {package}")
         print(f"Package: {package}\nLauncher: {self.command}", flush=True)
         for path in (self.active, self.command, self.env, self.snippets):
             if os.path.lexists(path):
@@ -312,8 +322,8 @@ class Installation:
             raise ValueError("Hyprland, Waybar layout and stylesheet must be separate files")
         originals = [p.read_bytes() for p in paths]
         if desktop:
-            if b"music-aesthetic" in originals[0]:
-                raise ValueError("Hyprland host already references music-aesthetic")
+            if b"music-aesthetic" in originals[0] or re.search(rb"\bisai\b", originals[0]):
+                raise ValueError("Hyprland host already references ISAI or Music Aesthetic")
             print(f"Hyprland entry: {self.root}")
             print("Check Super + Alt + M for conflicts before installing.")
             if self.root.suffix == ".lua" and sources[0].name != "user_keybinds.lua":
@@ -358,14 +368,14 @@ class Installation:
                 legacy = self.root.suffix == ".conf"
                 if legacy:
                     include = (
-                        "\n# Music Aesthetic\n"
-                        "source = ~/.local/share/music-aesthetic/desktop/music-aesthetic.conf\n"
+                        "\n# ISAI\n"
+                        "source = ~/.local/share/isai/desktop/isai.conf\n"
                     )
                 else:
                     include = (
-                        "\n-- Music Aesthetic\n"
-                        'dofile(os.getenv("HOME") .. "/.local/share/music-aesthetic/desktop/'
-                        'music-aesthetic.lua")\n'
+                        "\n-- ISAI\n"
+                        'dofile(os.getenv("HOME") .. "/.local/share/isai/desktop/'
+                        'isai.lua")\n'
                     )
                     if sources[0].name == "user_keybinds.lua":
                         # KoolDots reserves Super+Alt+P for the passthrough submap.
@@ -375,7 +385,7 @@ class Installation:
                     (self.snippets / name).write_bytes((exported / name).read_bytes())
                 edits = [originals[0] + include.encode()]
                 if waybar:
-                    css = "\n/* Music Aesthetic */\n" + (self.snippets / "waybar.css").read_text()
+                    css = "\n/* ISAI */\n" + (self.snippets / "waybar.css").read_text()
                     edits.extend(
                         [
                             waybar_config(
@@ -431,7 +441,9 @@ class Installation:
             raise ValueError("Installation folder changed, refusing to remove it")
         entry = backup / "entry.json"
         root = Path(json.loads(entry.read_text())) if entry.is_file() else self.root
-        names = (*SNIPPETS, LEGACY) if entry.is_file() else SNIPPETS
+        names: tuple[str, ...] = (*SNIPPETS, LEGACY) if entry.is_file() else SNIPPETS
+        if self.previous:
+            names = tuple(n.replace("isai.", "music-aesthetic.") for n in names)
         if paths:
             if self.snippets.is_symlink():
                 raise ValueError("Desktop snippet directory changed")
@@ -454,9 +466,12 @@ class Installation:
             return
         apply_configs(paths, edits, originals, reload, root)
         self.command.unlink()
+        alias = self.command.with_name("isai")
+        if self.previous and alias.is_symlink() and alias.readlink() == self.env / "bin/isai":
+            alias.unlink()
         self._remove_files(bool(paths), names)
         self.active.unlink()
-        print(f"Removed Music Aesthetic. Retained installation record: {backup}")
+        print(f"Removed ISAI. Retained installation record: {backup}")
 
 
 def main() -> None:

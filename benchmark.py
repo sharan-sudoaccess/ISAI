@@ -31,7 +31,7 @@ _DEFAULT_LINES = 80
 _LINE_TEXT = "A sample line for measuring layout speed"
 _PREVIOUS_VISIBLE = 4
 _FOLLOWING_VISIBLE = 4
-_BENCH_LOG_DIR = Path("/tmp/music-aesthetic-bench")
+_BENCH_LOG_DIR = Path("/tmp/isai-bench")
 
 
 def _lyrics() -> Lyrics:

@@ -10,7 +10,7 @@ from utils.events import EventBus, EventType
 from utils.timing import PlaybackClock
 
 CAPTIONS = (
-    "Welcome to Music Aesthetic",
+    "Welcome to ISAI",
     "This is a silent preview",
     "The active line follows the clock",
     "Press space to pause or resume",
@@ -37,7 +37,7 @@ def preview(
     track = Track(
         "preview",
         lyrics.meta.get("ti", "After Hours"),
-        lyrics.meta.get("ar", "Music Aesthetic"),
+        lyrics.meta.get("ar", "ISAI"),
         album="Offline preview",
         duration_ms=duration,
         art_url=Path(__file__).with_name("after-hours.png").resolve().as_uri(),

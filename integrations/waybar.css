@@ -1,13 +1,13 @@
 /* Optional. Inherit the bar's own palette, including Wallust colors. */
-#custom-music-aesthetic {
+#custom-isai {
     padding: 0 10px;
 }
-#custom-music-aesthetic.playing {
+#custom-isai.playing {
     font-weight: bold;
 }
-#custom-music-aesthetic.paused {
+#custom-isai.paused {
     opacity: 0.75;
 }
-#custom-music-aesthetic.idle {
+#custom-isai.idle {
     opacity: 0.6;
 }

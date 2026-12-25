@@ -216,9 +216,9 @@ def test_dotfile_integration(
     assert before == [p.read_bytes() for p in paths]
     app.install(paths, setup.ROOT, check=False, reload=False)
     assert root.read_bytes() == original
-    assert ("music-aesthetic.conf" if legacy else "music-aesthetic.lua") in host.read_text()
+    assert ("isai.conf" if legacy else "isai.lua") in host.read_text()
     if not legacy:
-        assert "window.pin" not in (app.snippets / "music-aesthetic.lua").read_text()
+        assert "window.pin" not in (app.snippets / "isai.lua").read_text()
     if bar:
         assert layout.is_symlink() and setup.MODULE in layout.read_text()
     else:
@@ -298,16 +298,77 @@ def test_xdg_paths_and_palettes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
 
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("XDG_CONFIG_HOME", "relative")
+    monkeypatch.delenv("ISAI_PALETTE", raising=False)
     monkeypatch.delenv("MUSIC_AESTHETIC_PALETTE", raising=False)
     assert config_home() == tmp_path / ".config"
     for key in ("CONFIG", "CACHE", "DATA"):
         monkeypatch.setenv("XDG_" + key + "_HOME", str(tmp_path / key))
     assert setup.config_root() == config_home() == tmp_path / "CONFIG"
-    assert track_path(TRACK).parent == tmp_path / "DATA/music-aesthetic/lyrics"
+    assert track_path(TRACK).parent == tmp_path / "DATA/isai/lyrics"
     assert user_dir("XDG_CACHE_HOME", ".cache") == tmp_path / "CACHE"
     current = config_home() / "hypr/UserConfigs/kitty-themes/01-Wallust.conf"
     current.parent.mkdir(parents=True)
     current.touch()
     assert palette_path() == current
-    monkeypatch.setenv("MUSIC_AESTHETIC_PALETTE", str(tmp_path / "manual.conf"))
+    monkeypatch.setenv("ISAI_PALETTE", str(tmp_path / "manual.conf"))
     assert palette_path() == tmp_path / "manual.conf"
+
+
+def test_isai_prefers_new_files_and_reads_previous_profile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from config.paths import app_dir
+    from lyrics.local import track_path
+    from tests.test_lyrics_wrapper import TRACK
+    from theme.wallust import palette_path
+
+    assert app_dir(tmp_path) == tmp_path / "isai"
+    previous = tmp_path / "music-aesthetic"
+    previous.mkdir()
+    assert app_dir(tmp_path) == previous
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
+    current = track_path(TRACK, "tamil")
+    old = previous / "lyrics" / current.name
+    old.parent.mkdir()
+    old.touch()
+    current.parent.mkdir(parents=True)
+    assert app_dir(tmp_path) == tmp_path / "isai"
+    assert track_path(TRACK, "tamil") == old
+    current.touch()
+    assert track_path(TRACK, "tamil") == current
+    monkeypatch.delenv("ISAI_PALETTE", raising=False)
+    monkeypatch.setenv("MUSIC_AESTHETIC_PALETTE", str(previous / "colors"))
+    assert palette_path() == previous / "colors"
+    monkeypatch.setenv("ISAI_PALETTE", str(tmp_path / "new"))
+    assert palette_path() == tmp_path / "new"
+
+
+def test_isai_recognizes_previous_install_and_protects_unrelated_command(tmp_path: Path) -> None:
+    state = tmp_path / "state/music-aesthetic"
+    backup = state / "test"
+    backup.mkdir(parents=True)
+    (backup / "paths.json").write_text("[]")
+    (state / "installed.json").write_text(json.dumps(str(backup)))
+    app = setup.Installation(tmp_path)
+    assert app.binary == tmp_path / "share/music-aesthetic/venv/bin/music-aesthetic"
+    app.command.parent.mkdir()
+    app.binary.parent.mkdir(parents=True)
+    app.binary.touch()
+    app.command.symlink_to(app.binary)
+    other = tmp_path / "bin/isai"
+    other.symlink_to(tmp_path / "unrelated")
+    with pytest.raises(ValueError, match="already installed"):
+        app.install([], setup.ROOT, check=True, reload=False)
+    app.uninstall(check=True, reload=False)
+    assert app.command.exists()
+    app.uninstall(check=False, reload=False)
+    assert other.is_symlink() and not app.command.is_symlink()
+    assert setup.Installation(tmp_path).command == other
+
+
+def test_isai_refuses_duplicate_widget() -> None:
+    with pytest.raises(ValueError, match="already references"):
+        setup.waybar_config(
+            '{"modules-right":["custom/music-aesthetic"]}',
+            (setup.ROOT / "integrations/waybar.json").read_text(),
+        )

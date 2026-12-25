@@ -11,7 +11,7 @@ from utils.errors import ConfigError
 
 
 def palette_path() -> Path:
-    override = os.environ.get("MUSIC_AESTHETIC_PALETTE")
+    override = os.environ.get("ISAI_PALETTE") or os.environ.get("MUSIC_AESTHETIC_PALETTE")
     if override:
         return Path(override).expanduser()
     config = config_home()

@@ -1,4 +1,4 @@
-# Music Aesthetic — API Contracts
+# ISAI — API Contracts
 
 > Historical design notes. Some interfaces and platform assumptions have changed. See the [user guide](guide.md) for current behavior.
 
@@ -469,7 +469,7 @@ class RenderError(MusicAestheticError): ...
 ```
 usage: main.py [-h] [-c CONFIG] [-t THEME] [-f FPS] [--no-artwork] [--check]
 
-  -c, --config PATH   config file (default: ~/.config/music-aesthetic/config.yaml)
+  -c, --config PATH   config file (default: ~/.config/isai/config.yaml)
   -t, --theme NAME    override theme (spotify, apple-music, catppuccin, ...)
   -f, --fps INT       override render fps
   --no-artwork        disable album art / graphics protocol

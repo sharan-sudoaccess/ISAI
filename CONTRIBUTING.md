@@ -39,7 +39,7 @@ Run `python -m pytest tests/test_privacy.py` when changing a provider, cover
 fetch, cache path or menu setting. Exercise automatic and manual lookups,
 cancellation, offline mode and config reloads. Keep cleanup tests inside
 a temporary home and use fake cache entries.
-Try `music-aesthetic --widget --tamil-demo` in Kitty for a silent preview.
+Try `isai --widget --tamil-demo` in Kitty for a silent preview.
 Keep personal logs, cached media, keys and song excerpts out of commits.
 When reporting a bug, include the command, expected result, actual result
 and a minimal synthetic example. Review [what the app stores](docs/guide.md#privacy-and-storage)
@@ -61,7 +61,7 @@ bash tests/preview-headless.sh "$(mktemp -d)/captures"
 ```
 
 Review the samples for clipped vowel signs, missing glyphs, word colors,
-narrow-window wrapping and menu alignment. Use `music-aesthetic --check`
+narrow-window wrapping and menu alignment. Use `isai --check`
 to diagnose missing fonts. The demo uses synthetic greetings.
 
 ## Gallery and backdrop changes
@@ -112,7 +112,7 @@ PREVIEW_UI_ONLY=1 bash tests/preview-headless.sh build/interface-preview
 
 ## Adding a language preset
 
-First try a UTF-8 sample with `music-aesthetic --demo --lrc sample.lrc`
+First try a UTF-8 sample with `isai --demo --lrc sample.lrc`
 in Kitty. Pango can shape a script without a preset. For a named setting,
 add the display name, language tag, font hint, greeting and script pattern
 in `config/languages.py`. Reuse shared script patterns when appropriate.
@@ -138,7 +138,7 @@ python release.py
 
 The script stages the listed files in a clean directory, builds a wheel
 with uv or pip, checks the CLI version and dependency declarations, and
-writes the wheel, `music-aesthetic-source.zip` and `SHA256SUMS` to `dist/`.
+writes the wheel, `isai-source.zip` and `SHA256SUMS` to `dist/`.
 It replaces matching outputs and keeps older wheels. It never publishes.
 Distribute only the two listed artifacts and the checksums. The rest of
 `dist/` may contain local files.

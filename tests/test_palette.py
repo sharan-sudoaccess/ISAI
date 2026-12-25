@@ -27,7 +27,7 @@ from wrappers.theme import ThemeWrapper
 @pytest.fixture
 def themes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> ThemeWrapper:
     monkeypatch.setenv("HOME", str(tmp_path))
-    monkeypatch.setenv("MUSIC_AESTHETIC_PALETTE", str(tmp_path / "wallust"))
+    monkeypatch.setenv("ISAI_PALETTE", str(tmp_path / "wallust"))
     monkeypatch.setattr("main.ASSETS_DIR", tmp_path)
     monkeypatch.setattr("main.CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr("main.USER_CONFIG", tmp_path / "config.yaml")

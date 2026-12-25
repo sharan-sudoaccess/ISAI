@@ -12,7 +12,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = "music-aesthetic-source.zip"
+SOURCE = "isai-source.zip"
 PRIVATE = {
     "HANDOFF.md", ".env", ".git", ".venv", "__pycache__", "build", "dist", "logs",
     ".mypy_cache", ".pytest_cache", ".ruff_cache", ".idea", ".vscode", "htmlcov",
@@ -53,7 +53,7 @@ def build(root: Path, output: Path) -> None:
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as directory:
         staging = Path(directory)
-        tree = staging / "music-aesthetic"
+        tree = staging / "isai"
         archive = staging / SOURCE
         with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
             for relative in files:
@@ -75,7 +75,7 @@ def build(root: Path, output: Path) -> None:
                 ".",
             ]
         subprocess.run(cmd, cwd=tree, check=True)
-        (wheel,) = staging.glob("music_aesthetic-*.whl")
+        (wheel,) = staging.glob("isai-*.whl")
         with ZipFile(wheel) as built:
             (metadata,) = [
                 name for name in built.namelist() if name.endswith(".dist-info/METADATA")
