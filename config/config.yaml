@@ -1,0 +1,60 @@
+# Music Aesthetic user configuration.
+# Copy to ~/.config/music-aesthetic/config.yaml to customise.
+
+app:
+  ui_language: en      # en (English) or ta (தமிழ்), independent of lyrics
+  player: auto         # auto or a single name from playerctl -l, e.g. spotify
+  lyric_delay_ms: 0    # positive values show lyrics later
+  lyric_scale: 1.0     # 0.7 to 1.4, constrained by available space
+  karaoke: true        # highlight supplied enhanced LRC timestamps
+  visualizer: true  # widget output spectrum (CAVA)
+  fps: 60              # render target: 10..240
+  animation_speed: 1.0 # 0.5 = slower, 2.0 = faster
+  transparency: 0.25   # backdrop tint transparency, 0.0 to 1.0
+
+visuals:
+  view: auto          # auto | fullscreen | minimal | compact
+  spectrum: bars      # bars | mirror | dots | wave
+  background: auto     # auto | aurora | tides | solid
+  contrast: normal    # normal | high
+  motion: cinematic   # cinematic | subtle | "off"
+
+theme:
+  name: spotify        # spotify | apple-music | catppuccin | tokyo-night
+                       # gruvbox | nord | dracula | minimal
+  favorites: []        # pinned theme names, e.g. [nord, dracula]
+  accent: null         # override accent color, e.g. "#1DB954"
+
+privacy:
+  offline: false
+  remote_artwork: true
+
+providers:
+  order: [lrclib, kugou, netease, qq, musixmatch]
+  timeout_seconds: 8.0
+
+language:
+  # original (auto), english, tamil, hindi, telugu, malayalam, kannada,
+  # japanese, korean, chinese (Simplified), traditional (Traditional Chinese),
+  # spanish, french, german, portuguese, italian, russian, arabic, bengali,
+  # punjabi, marathi, urdu, indonesian, thai, vietnamese, turkish, persian
+  preference: original
+  favorites: []      # Pinned languages, e.g. [tamil, english]
+  engine: auto       # auto | pango | legacy (Tamil) | text
+  font: sans         # sans | serif | system
+  weight: bold       # regular | semibold | bold
+  spacing: normal    # compact | normal | relaxed
+  direction: auto    # auto | ltr | rtl (paragraph reading direction)
+  wrap: smart        # smart | fit
+  version: original  # original | romanized | translation (local sidecars)
+
+cache:
+  enabled: true
+  ttl_days: 30
+
+artwork:
+  show: true
+  blur_radius: 40.0
+  gradient: true
+  size: 384
+  adaptive: true  # sample widget colors from the cover

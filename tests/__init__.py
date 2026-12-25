@@ -1,0 +1,1 @@
+"""Music Aesthetic - tests package."""

@@ -1,0 +1,8 @@
+dbus-fast>=5.2,<6
+wcwidth>=0.9.6
+requests>=2.31
+Pillow>=10.0
+PyYAML>=6.0
+cairocffi>=1.7,<2
+pangocffi>=0.14,<0.15
+pangocairocffi>=0.7,<0.8

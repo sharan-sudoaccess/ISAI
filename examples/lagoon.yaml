@@ -1,0 +1,19 @@
+# A dark, fixed palette for the lyric player. Unspecified animation timings
+# and progress bar characters use the Spotify theme defaults on import.
+version: 1
+palette:
+  background: "#0D1825"
+  text: "#ECF4FF"
+  accent: "#82F1D4"
+  dim: "#93AEC5"
+  highlight_bg: "#162D3D"
+  progress_fg: "#FFC18F"
+  progress_bg: "#46657E"
+  glow: "#9CEADE"
+  error: "#FF949E"
+  border: "#386079"
+anim:
+  slide_ms: 260
+  fade_ms: 340
+  pulse_ms: 1800
+  easing: ease_in_out

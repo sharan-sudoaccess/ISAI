@@ -1,0 +1,12 @@
+{
+  "id": 9175552,
+  "name": "Example Track",
+  "trackName": "Example Track",
+  "artistName": "Example Artist",
+  "albumName": "\u00f7 (Divide)",
+  "duration": 233.64,
+  "instrumental": false,
+  "plainLyrics": "Sample text\nSecond line",
+  "syncedLyrics": "[00:12.40]Sample text\n[00:16.00]Second line",
+  "lang": "en"
+}

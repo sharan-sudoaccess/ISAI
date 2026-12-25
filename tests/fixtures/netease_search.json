@@ -1,0 +1,34 @@
+{
+  "result": {
+    "songs": [
+      {
+        "id": 4386688,
+        "name": "Example Track",
+        "artists": [
+          {
+            "id": 100472,
+            "name": "Example Artist"
+          }
+        ],
+        "album": {
+          "id": 3546036,
+          "name": "\u00f7 (Divide)"
+        },
+        "duration": 233560
+      },
+      {
+        "id": 32002219,
+        "name": "Example Track",
+        "artists": [
+          {
+            "id": 1741826,
+            "name": "Example Artist"
+          }
+        ],
+        "duration": 233540
+      }
+    ],
+    "songCount": 2
+  },
+  "code": 200
+}

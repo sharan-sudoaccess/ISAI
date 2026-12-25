@@ -1,0 +1,80 @@
+name: Python checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fontconfig fonts-noto-core fonts-noto-cjk libfribidi0 libpangocairo-1.0-0
+      - run: python -m pip install -e '.[dev]'
+      - run: python -c "from renderer.tamil import font_path; assert font_path()"
+      - run: python -c "from renderer.typography import supported, LANGUAGES; assert all(map(supported, LANGUAGES))"
+      - run: python -m pytest
+      - run: ruff check .
+      - run: python -m mypy .
+      - run: python release.py
+      - run: cd dist && sha256sum -c SHA256SUMS
+      - name: Verify standalone wheel installation and removal
+        run: |
+          prefix="$(mktemp -d)/test prefix"
+          ./install.sh --prefix "$prefix" --check
+          ./install.sh --prefix "$prefix" --wheel dist/music_aesthetic-*.whl
+          "$prefix/bin/music-aesthetic" --languages-demo --check
+          ./uninstall.sh --prefix "$prefix" --check
+          ./uninstall.sh --prefix "$prefix"
+          test ! -L "$prefix/bin/music-aesthetic"
+          test ! -e "$prefix/share/music-aesthetic/venv"
+
+  linux-install:
+    name: Standalone / ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["archlinux:base", "fedora:44", "ubuntu:24.04", "ubuntu:26.04"]
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - name: Install native Python and rendering dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if command -v pacman; then
+            pacman -Syu --noconfirm --needed git python python-pip fontconfig cairo pango harfbuzz noto-fonts noto-fonts-cjk playerctl kitty
+          elif command -v dnf; then
+            dnf -y install git python3 python3-pip fontconfig cairo pango harfbuzz google-noto-fonts-all google-noto-sans-cjk-fonts playerctl kitty
+          else
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y git python3 python3-venv fontconfig libpangocairo-1.0-0 libfribidi0 fonts-noto-core fonts-noto-cjk playerctl kitty
+          fi
+      - uses: actions/checkout@v6
+      - name: Test the distribution Python and the user installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$(mktemp -d)"
+          export XDG_CONFIG_HOME="$HOME/custom-config" XDG_DATA_HOME="$HOME/data" XDG_CACHE_HOME="$HOME/cache"
+          ./install.sh --packages
+          ./install.sh --standalone --check
+          ./install.sh --standalone
+          app="$HOME/.local/bin/music-aesthetic"
+          "$app" --ui-language ta --private --check
+          "$app" --languages-demo --check
+          "$app" --export-desktop "$HOME/snippets"
+          for file in music-aesthetic.lua music-aesthetic.conf waybar.json waybar.css; do
+            test -s "$HOME/snippets/$file"
+          done
+          cd "$HOME"
+          "$HOME/.local/share/music-aesthetic/venv/bin/python" -c 'from renderer.typography import supported, LANGUAGES; assert all(map(supported, LANGUAGES))'
+          cd "$GITHUB_WORKSPACE"
+          ./uninstall.sh --standalone --check
+          ./uninstall.sh --standalone
+          test ! -L "$app"
+          test ! -e "$XDG_CONFIG_HOME/hypr"
+          test ! -e "$XDG_CONFIG_HOME/waybar"

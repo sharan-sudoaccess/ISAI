@@ -1,0 +1,12 @@
+{
+  "candidates": [
+    {
+      "id": "1361428590",
+      "accesskey": "fixture",
+      "song": "Example Track",
+      "singer": "Example Artist",
+      "score": 100
+    }
+  ],
+  "status": "success"
+}

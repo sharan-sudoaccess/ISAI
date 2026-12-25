@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "music-aesthetic"
+version = "0.19.0"
+description = "Synchronized lyrics for Linux terminals with MPRIS, multilingual rendering and optional Hyprland integration"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "dbus-fast>=5.2,<6",
+    "wcwidth>=0.9.6",
+    "requests>=2.31",
+    "Pillow>=10.0",
+    "cairocffi>=1.7,<2",
+    "pangocffi>=0.14,<0.15",
+    "pangocairocffi>=0.7,<0.8",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "types-requests>=2.31",
+    "types-PyYAML>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sharan-sudoaccess/music-aesthetic"
+Documentation = "https://github.com/sharan-sudoaccess/music-aesthetic/blob/main/docs/guide.md"
+Issues = "https://github.com/sharan-sudoaccess/music-aesthetic/issues"
+
+[project.scripts]
+music-aesthetic = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "wrappers*", "providers*", "renderer*", "animations*", "lyrics*", "cache*", "theme*", "utils*", "services*"]
+
+[tool.setuptools.package-data]
+config = ["*.yaml"]
+services = ["after-hours.png", "*.lrc"]
+
+[tool.setuptools.data-files]
+"share/music-aesthetic" = ["integrations/music-aesthetic.lua", "integrations/music-aesthetic.conf", "integrations/waybar.json", "integrations/waybar.css", "integrations/README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+extend-exclude = ["build", "dist"]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+exclude = "^(docs|build|dist|.*egg-info)/"

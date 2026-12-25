@@ -1,0 +1,22 @@
+{
+  "code": 0,
+  "data": {
+    "song": {
+      "list": [
+        {
+          "songmid": "001i4TgA3zG0sJ",
+          "songname": "Example Track",
+          "singer": [
+            {
+              "mid": "002J4UUk29y8BY",
+              "name": "Example Artist"
+            }
+          ],
+          "interval": 234,
+          "albumname": "\u00f7 (Divide)"
+        }
+      ],
+      "total": 1
+    }
+  }
+}

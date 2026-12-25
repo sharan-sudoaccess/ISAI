@@ -1,0 +1,45 @@
+{
+  "message": {
+    "header": {
+      "status_code": 200,
+      "execute_time": 0.006,
+      "hint": "Success"
+    },
+    "body": {
+      "macro_calls": {
+        "matcher.track.get": {
+          "message": {
+            "header": {
+              "status_code": 200
+            },
+            "body": {
+              "track": {
+                "commontrack_id": 10297457,
+                "track_name": "Example Track",
+                "artist_name": "Example Artist"
+              }
+            }
+          }
+        },
+        "track.subtitles.get": {
+          "message": {
+            "header": {
+              "status_code": 200
+            },
+            "body": {
+              "subtitle_list": [
+                {
+                  "subtitle": {
+                    "subtitle_id": 15569135,
+                    "subtitle_body": "[00:12.40]Sample text\n[00:16.00]Second line",
+                    "subtitle_format": "lrc"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
