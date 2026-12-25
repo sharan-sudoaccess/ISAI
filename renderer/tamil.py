@@ -2,6 +2,7 @@
 
 import re
 import subprocess
+from collections.abc import Callable
 from functools import lru_cache
 from io import BytesIO
 
@@ -24,7 +25,9 @@ def compatible(text: str) -> bool:
 
 @lru_cache(maxsize=4)
 def font_path(tamil: bool = True, bold: bool = False) -> str | None:
-    if not features.check("raqm"):  # type: ignore[no-untyped-call]
+    # Older Pillow stubs omit the signature for this feature probe.
+    check: Callable[[str], bool | None] = features.check
+    if not check("raqm"):
         return None
     family = "Noto Sans Tamil:lang=ta" if tamil else "sans-serif:lang=en"
     if bold:
