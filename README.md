@@ -1,16 +1,18 @@
-# ISAI · இசை
+# ISAI
 
 [![Linux checks](https://github.com/sharan-sudoaccess/isai/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/sharan-sudoaccess/isai/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/sharan-sudoaccess/isai)](https://github.com/sharan-sudoaccess/isai/releases/latest)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab)](pyproject.toml)
 [![MIT license](https://img.shields.io/badge/license-MIT-36816d)](LICENSE)
 
-**Synchronized lyrics for your Linux terminal.** ISAI takes its name from இசை,
-the Tamil word for music. Play a song in Spotify,
-VLC, or another MPRIS player. ISAI follows the playback clock,
-keeps the current line centered, and picks colors from the album cover.
+**Follow synchronized lyrics in your Linux terminal.** Play music in Spotify,
+VLC, or another MPRIS player. ISAI follows the playback clock, highlights
+the current line, and picks colors from the album cover.
 
-![ISAI in Kitty with synchronized captions, sunset artwork and an audio spectrum](docs/screenshots/wide.png)
+Choose from **26 lyric language presets**, load your own LRC files, or
+follow timed translations alongside your music.
+
+![ISAI showing “Under the same sky” in English, Spanish, German, and Hindi next to sunset artwork](docs/screenshots/wide.png)
 
 [Install](#install) · [Connect a player](#connect-a-player) · [Languages](#languages) · [Hyprland and Waybar](#hyprland-and-waybar) · [User guide](docs/guide.md)
 
@@ -67,27 +69,34 @@ Read about [providers, artwork and storage](docs/guide.md#privacy-and-storage).
 
 ## Languages
 
-Choose from **26 lyric presets** and switch menus between English and தமிழ்.
-Kitty uses Pango, HarfBuzz and your installed fonts for Tamil shaping,
-mixed scripts and right-to-left text. Word highlighting follows timestamps
-in enhanced LRC files.
+Press **/** to find a lyric language. Try **English**, **Español**,
+**Deutsch**, or **हिन्दी** in the silent demo. Press **n** and **p** to
+step through [all 26 presets](docs/guide.md#multilingual-lyrics).
 
-| Tamil · wrapped captions | Arabic · right-to-left highlighting |
+| Spanish · Español | Hindi · हिन्दी |
 | --- | --- |
-| ![Tamil text wrapped across three lines](docs/screenshots/tamil-wrapped.png) | ![Arabic word highlighting in Kitty](docs/screenshots/rtl.png) |
+| ![Spanish word highlighting in Buenos días a todos](docs/screenshots/spanish.png) | ![Hindi captions rendered in Devanagari](docs/screenshots/hindi.png) |
 
 ```sh
-~/.local/bin/isai --widget --tamil-demo --ui-language ta
-~/.local/bin/isai --widget --languages-demo
+~/.local/bin/isai --widget --languages-demo --language spanish
+~/.local/bin/isai --widget --languages-demo --language hindi
 ```
 
-தமிழில் பட்டிகளைக் காண **i** அழுத்தி, **தமிழ்** என்பதைத் தேர்ந்தெடுக்கவும்.
-பாடல் மொழியைத் தேட **/** அழுத்தவும்.
+To try the opening screenshot, run this from the repository root with
+[the example captions](examples/world.lrc).
 
-For your own lyrics, put `Artist - Title.lrc` in
-`~/.local/share/isai/lyrics/`. You can also provide separately
-timed translations and romanizations. The language preference helps select
-existing lyrics. [Local file naming and timing](docs/guide.md#tamil-and-local-lyrics)
+```sh
+~/.local/bin/isai --widget --demo --lrc examples/world.lrc
+```
+
+In Kitty, ISAI uses Pango and HarfBuzz to shape text and highlight words
+in reading order, including [right-to-left Arabic](docs/screenshots/rtl.png).
+Press **i** to choose a menu language independently of lyric language.
+
+For local lyrics, put `Artist - Title.lrc` in `~/.local/share/isai/lyrics/`.
+ISAI selects existing lyrics and can switch between separately timed
+translations and romanizations. It does not generate translations.
+[Local file naming and timing](docs/guide.md#tamil-and-local-lyrics)
 
 ## Make it yours
 
@@ -101,7 +110,11 @@ existing lyrics. [Local file naming and timing](docs/guide.md#tamil-and-local-ly
 | `f` · `B` | Change the layout or background |
 | `o` · `q` | Review privacy settings or quit |
 
-![Theme gallery comparing four palettes with Tamil captions](docs/screenshots/gallery-wide.png)
+Press **g** to compare themes with a sample in your preferred lyric language.
+To see the gallery below, start `isai --widget --languages-demo --language german`
+and press **g**.
+
+![Eight theme palettes previewing the German greeting Guten Morgen zusammen](docs/screenshots/gallery-wide.png)
 
 Explore [all controls](docs/guide.md#controls), [themes](docs/guide.md#theme-gallery),
 [high contrast and reduced motion](docs/guide.md#accessibility), or
@@ -131,6 +144,6 @@ personal paths, and private track information from screenshots and logs.
 
 [Contributing](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Release notes](https://github.com/sharan-sudoaccess/isai/releases) · [MIT license](LICENSE)
 
-ISAI is an independent project. The demo uses an AI-generated cover
+ISAI takes its name from the Tamil word for music. The demo uses an AI-generated cover
 and sample captions. Third-party music, lyrics and artwork belong to their
 respective owners.

@@ -42,6 +42,7 @@ docs/screenshots/fullscreen.png
 docs/screenshots/gallery-wide.png
 docs/screenshots/gallery.png
 docs/screenshots/gap.png
+docs/screenshots/hindi.png
 docs/screenshots/language-picker.png
 docs/screenshots/languages-standard.png
 docs/screenshots/languages.png
@@ -54,6 +55,7 @@ docs/screenshots/settings-tiny.png
 docs/screenshots/settings.png
 docs/screenshots/setup-ta.png
 docs/screenshots/shortcuts.png
+docs/screenshots/spanish.png
 docs/screenshots/tamil-menu.png
 docs/screenshots/tamil-wrapped.png
 docs/screenshots/tamil.png
@@ -63,6 +65,7 @@ docs/screenshots/wide.png
 docs/screenshots/widget.png
 docs/sequence-diagram.md
 examples/lagoon.yaml
+examples/world.lrc
 install.sh
 integrations/README.md
 integrations/__init__.py
