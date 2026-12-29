@@ -1,5 +1,7 @@
 # ISAI user guide
 
+[Widget guide](widgets.md) · [Configure ISAI](configuration.md) · [Themes](themes.md) · [Silent demos](demos.md) · [FAQ](faq.md)
+
 [Project home](../README.md) · [Controls](#controls) · [Languages](#multilingual-lyrics) · [Settings](#settings) · [Privacy](#privacy-and-storage) · [Troubleshooting](#data-and-troubleshooting)
 
 Paths in this guide use the standard Linux defaults. If you set custom XDG

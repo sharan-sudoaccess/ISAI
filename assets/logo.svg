@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img">
+<title>ISAI waveform</title>
+<defs>
+  <linearGradient id="signal" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop stop-color="#54f2f6"/><stop offset=".52" stop-color="#9977ff"/><stop offset="1" stop-color="#ff83bc"/>
+  </linearGradient>
+  <linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="60%">
+    <stop stop-color="#0a1228"/><stop offset="1" stop-color="#1b1231"/>
+  </linearGradient>
+</defs>
+<rect width="128" height="128" rx="32" fill="url(#night)"/>
+<path fill="none" stroke="url(#signal)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" d="M12 64H27L39 34 54 99 73 20 87 85 99 54 106 64H116"/>
+</svg>

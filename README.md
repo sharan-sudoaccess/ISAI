@@ -1,35 +1,62 @@
-# ISAI
+# ![ISAI — Your music. In sync. In your terminal.](assets/banner.svg)
 
-[![Linux checks](https://github.com/sharan-sudoaccess/isai/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/sharan-sudoaccess/isai/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/v/release/sharan-sudoaccess/isai)](https://github.com/sharan-sudoaccess/isai/releases/latest)
+[![Linux checks](https://github.com/sharan-sudoaccess/ISAI/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/sharan-sudoaccess/ISAI/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/sharan-sudoaccess/ISAI)](https://github.com/sharan-sudoaccess/ISAI/releases/latest)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab)](pyproject.toml)
 [![MIT license](https://img.shields.io/badge/license-MIT-36816d)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/sharan-sudoaccess/ISAI/total?label=downloads)](https://github.com/sharan-sudoaccess/ISAI/releases)
+[![Stars](https://img.shields.io/github/stars/sharan-sudoaccess/ISAI?style=flat)](https://github.com/sharan-sudoaccess/ISAI/stargazers)
 
-**Follow synchronized lyrics in your Linux terminal.** Play music in Spotify,
-VLC, or another MPRIS player. ISAI follows the playback clock, highlights
-the current line, and picks colors from the album cover.
+**ISAI shows synchronized lyrics in your Linux terminal.** Play a track in
+Spotify, VLC or another MPRIS player. Follow each line in your terminal
+or bring up a separate Kitty widget with album artwork and a live spectrum.
 
-Choose from **26 lyric language presets**, load your own LRC files, or
-follow timed translations alongside your music.
+[Install](#install) · [Quick start](#quick-start) · [Widgets](#desktop-widget) · [Languages](#languages) · [Controls](#controls) · [Themes](#themes-and-visualizers) · [FAQ](docs/faq.md) · [User guide](docs/guide.md)
 
-![ISAI showing “Under the same sky” in English, Spanish, German, and Hindi next to sunset artwork](docs/screenshots/wide.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/wide.png">
+  <img src="assets/demos/lyrics.gif" alt="ISAI steps through English, Spanish, German and Hindi captions with sunset artwork and a simulated spectrum">
+</picture>
 
-[Install](#install) · [Connect a player](#connect-a-player) · [Widget](#desktop-widget) · [Languages](#languages) · [Controls](#controls) · [Themes](#themes-and-visualizers) · [Hyprland and Waybar](#hyprland-and-waybar) · [Troubleshooting](#troubleshooting) · [User guide](docs/guide.md)
+[Still image](docs/screenshots/wide.png) · [Silent demos](docs/demos.md) · [Example captions](examples/world.lrc)
+
+## Features
+
+- **Timing.** Highlight words in enhanced LRC files and adjust delays per song.
+- **Languages.** Choose from 26 lyric presets, with font fallback and right-to-left rendering in Kitty.
+- **Appearance.** Compare eight built-in themes, edit colors and choose a layout for your screen.
+- **Local lyrics.** Switch between timed originals, translations and romanizations, even offline.
+
+## Quick start
+
+Already installed? Start Spotify, play a song and run this in Kitty.
+
+```sh
+isai --widget --player spotify --no-visualizer
+```
+
+For a separate window, use `isai --toggle --player spotify --no-visualizer`.
+Press **?** for help and **q** to quit.
 
 ## Install
 
-Already using Music Aesthetic? See the [upgrade guide](docs/guide.md#upgrading-from-music-aesthetic)
-to keep your settings, local lyrics and desktop shortcuts.
+Use **Linux and Python 3.12+**. Choose your system packages below. Kitty
+supports artwork and shaped text. Other terminals use native text rendering.
 
-Use **Linux and Python 3.12+**. Kitty supports artwork and shaped text.
-Other true-color terminals can display lyrics using their own text renderer.
+| Distribution | Package instructions | Standalone installer coverage |
+| --- | --- | --- |
+| Arch Linux | [pacman](docs/dependencies.md#arch-linux) | Arch base container |
+| Fedora | [dnf](docs/dependencies.md#fedora) | Fedora 44 |
+| Ubuntu | [apt](docs/dependencies.md#ubuntu) | 24.04 and 26.04 LTS |
 
-Choose your system packages for [Arch Linux](docs/dependencies.md#arch-linux),
-[Fedora](docs/dependencies.md#fedora), or [Ubuntu](docs/dependencies.md#ubuntu).
-Then clone the project or extract the [latest source ZIP](https://github.com/sharan-sudoaccess/isai/releases/latest/download/isai-source.zip).
+[CI](https://github.com/sharan-sudoaccess/ISAI/actions/workflows/test.yml) checks installation
+in containers. Desktop integration depends on your compositor and configuration.
+Moving from Music Aesthetic? Read the [upgrade guide](docs/guide.md#upgrading-from-music-aesthetic).
+
+Clone the project or extract the [latest source ZIP](https://github.com/sharan-sudoaccess/ISAI/releases/latest/download/isai-source.zip).
 
 ```sh
-git clone https://github.com/sharan-sudoaccess/isai.git
+git clone https://github.com/sharan-sudoaccess/ISAI.git isai
 cd isai
 ```
 
@@ -63,15 +90,16 @@ demo skips setup, so you can try it before choosing these settings.
 
 ## Connect a player
 
-Start a song, then run this in Kitty to follow Spotify even when another
-app is playing a video.
+Start playback in your player first. Choose a command below.
 
-```sh
-~/.local/bin/isai --widget --player spotify --no-visualizer
-```
+| Player | Command |
+| --- | --- |
+| Spotify | `isai --widget --player spotify` |
+| VLC | `isai --widget --player vlc` |
+| Another MPRIS player | Run `playerctl -l`, then `isai --widget --player NAME` |
+| Automatic selection | `isai --widget` |
 
-Omit `--player spotify` for automatic selection. Use `playerctl -l` to find
-other player names. ISAI displays lyrics and sends playback
+ISAI displays lyrics and sends playback
 commands to your existing player. It includes no music or streaming account.
 
 **Privacy.** On first launch you can turn off online searches and audio
@@ -81,6 +109,8 @@ lyrics only, run `~/.local/bin/isai --widget --private`.
 Read about [providers, artwork and storage](docs/guide.md#privacy-and-storage).
 
 ## Desktop widget
+
+[Watch the widget open and close](assets/demos/widget.gif) · [Compare layouts](assets/demos/layouts.gif) · [Widget guide](docs/widgets.md)
 
 For a separate Kitty window that follows Spotify, start a track and run
 
@@ -111,7 +141,7 @@ the available terminal space. Maximize the window for a larger view.
 
 ## Languages
 
-Press **/** to find a lyric language. Try **English**, **Español**,
+[Watch the language demo](assets/demos/languages.gif). Press **/** to find a lyric language. Try **English**, **Español**,
 **Deutsch**, or **हिन्दी** in the silent demo. Press **n** and **p** to
 step through [all 26 presets](docs/guide.md#multilingual-lyrics).
 
@@ -164,7 +194,11 @@ Lyrics, **3** for Visuals, or **4** for Privacy. Use the arrows to edit.
 **Enter** saves and **Esc** discards changes. Private sessions keep changes
 in memory only.
 
+[Watch settings navigation](assets/demos/settings.gif) · [Configuration examples](docs/configuration.md)
+
 ## Themes and visualizers
+
+[Theme guide](docs/themes.md) · [Gallery demo](assets/demos/themes.gif) · [Spectrum demo](assets/demos/spectrum.gif)
 
 Run `isai --list-themes` to see installed themes. During playback, press
 **g** to compare them using a sample in your lyric language.
@@ -241,15 +275,23 @@ version with `isai --version`. To remove an integrated install, close ISAI
 and run `./uninstall.sh --check` from the source folder. Review the files
 it would restore before running `./uninstall.sh`.
 
-## Contribute
+## Community
 
-Reports about language rendering and distribution compatibility are especially
-welcome. [Open an issue](https://github.com/sharan-sudoaccess/isai/issues/new/choose)
-with a synthetic example and your terminal size. Remove account details,
-personal paths, and private track information from screenshots and logs.
+[Get help](SUPPORT.md) · [FAQ](docs/faq.md) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
-[Contributing](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Release notes](https://github.com/sharan-sudoaccess/isai/releases) · [MIT license](LICENSE)
+Help improve ISAI by reviewing a language sample, sharing an original theme
+or reporting a desktop setup issue. Include your terminal dimensions and a
+short invented example. Follow the [code of conduct](CODE_OF_CONDUCT.md).
+[Report security concerns privately](SECURITY.md).
 
-ISAI takes its name from the Tamil word for music. The demo uses an AI-generated cover
-and sample captions. Third-party music, lyrics and artwork belong to their
-respective owners.
+Maintained by [@sharan-sudoaccess](https://github.com/sharan-sudoaccess).
+[Meet the contributors](https://github.com/sharan-sudoaccess/ISAI/graphs/contributors).
+
+## Acknowledgments
+
+ISAI takes its name from the Tamil word for music. Thanks to the projects
+behind Kitty, MPRIS, playerctl, Pango, HarfBuzz, Noto, CAVA and Wallust,
+and to the Hyprland, Waybar, JaKooLit and KoolDots communities.
+
+[MIT license](LICENSE) · [Artwork and demo credits](assets/README.md).
+Third-party music, lyrics and artwork belong to their respective owners.

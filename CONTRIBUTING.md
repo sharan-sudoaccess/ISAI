@@ -1,5 +1,9 @@
 # Contributing
 
+Read the [community guidelines](CODE_OF_CONDUCT.md). For help, see
+[Support](SUPPORT.md). Please [report security issues privately](SECURITY.md).
+For new artwork and recordings, see [asset credits](assets/README.md).
+
 Start in the source folder containing `pyproject.toml`. Use Python 3.12+
 and check the [system dependencies](docs/dependencies.md) for fonts and
 rendering libraries. Installing the development dependencies may need a

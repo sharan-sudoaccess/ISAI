@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img">
+<title>ISAI — Your music. In sync. In your terminal.</title>
+<defs>
+  <linearGradient id="signal" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop stop-color="#54f2f6"/><stop offset=".52" stop-color="#9977ff"/><stop offset="1" stop-color="#ff83bc"/>
+  </linearGradient>
+  <linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="60%">
+    <stop stop-color="#0a1228"/><stop offset="1" stop-color="#1b1231"/>
+  </linearGradient>
+</defs>
+<rect width="1280" height="320" rx="24" fill="url(#night)"/>
+<g transform="translate(0 160)">
+<path d="M635 12 C740 55 764 -253 903 -25 S1105 195 1320 -62" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.24"/>
+<path d="M635 12 C740 50 764 -243 903 -22 S1105 180 1320 -56" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.26"/>
+<path d="M635 12 C740 46 764 -233 903 -19 S1105 165 1320 -50" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.28"/>
+<path d="M635 12 C740 42 764 -224 903 -16 S1105 150 1320 -44" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.30"/>
+<path d="M635 12 C740 38 764 -214 903 -14 S1105 135 1320 -39" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.33"/>
+<path d="M635 12 C740 34 764 -205 903 -11 S1105 120 1320 -33" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.35"/>
+<path d="M635 12 C740 30 764 -195 903 -8 S1105 105 1320 -27" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.37"/>
+<path d="M635 12 C740 26 764 -185 903 -5 S1105 91 1320 -22" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.39"/>
+<path d="M635 12 C740 22 764 -176 903 -3 S1105 76 1320 -16" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.41"/>
+<path d="M635 12 C740 18 764 -166 903 0 S1105 61 1320 -10" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.43"/>
+<path d="M635 12 C740 14 764 -157 903 2 S1105 46 1320 -5" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.46"/>
+<path d="M635 12 C740 10 764 -147 903 5 S1105 31 1320 0" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.48"/>
+<path d="M635 12 C740 6 764 -138 903 7 S1105 16 1320 6" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.50"/>
+<path d="M635 12 C740 2 764 -128 903 10 S1105 2 1320 11" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.52"/>
+<path d="M635 12 C740 -1 764 -118 903 13 S1105 -12 1320 17" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.54"/>
+<path d="M635 12 C740 -5 764 -109 903 16 S1105 -27 1320 23" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.56"/>
+<path d="M635 12 C740 -10 764 -99 903 18 S1105 -42 1320 28" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.59"/>
+<path d="M635 12 C740 -14 764 -90 903 21 S1105 -57 1320 34" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.61"/>
+<path d="M635 12 C740 -18 764 -80 903 24 S1105 -72 1320 40" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.63"/>
+<path d="M635 12 C740 -22 764 -70 903 27 S1105 -86 1320 45" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.65"/>
+<path d="M635 12 C740 -26 764 -61 903 29 S1105 -101 1320 51" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.67"/>
+<path d="M635 12 C740 -30 764 -51 903 32 S1105 -116 1320 57" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.69"/>
+<path d="M635 12 C740 -34 764 -42 903 35 S1105 -131 1320 62" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.72"/>
+<path d="M635 12 C740 -38 764 -32 903 38 S1105 -146 1320 68" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.74"/>
+<path d="M635 12 C740 -42 764 -23 903 40 S1105 -161 1320 74" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.76"/>
+<path d="M635 12 C740 -46 764 -13 903 43 S1105 -175 1320 79" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.78"/>
+<path d="M635 12 C740 -50 764 -3 903 46 S1105 -190 1320 85" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.80"/>
+<path d="M635 12 C740 -54 764 5 903 49 S1105 -205 1320 91" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.82"/>
+<path d="M635 12 C740 -58 764 15 903 51 S1105 -220 1320 96" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.85"/>
+<path d="M635 12 C740 -62 764 24 903 54 S1105 -235 1320 102" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.87"/>
+<path d="M635 12 C740 -66 764 34 903 57 S1105 -250 1320 108" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.89"/>
+<path d="M635 12 C740 -71 764 44 903 60 S1105 -265 1320 114" fill="none" stroke="url(#signal)" stroke-width="2" opacity="0.91"/>
+<g transform="translate(56 -93)"><path fill="none" stroke="url(#signal)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" d="M12 64H27L39 34 54 99 73 20 87 85 99 54 106 64H116"/></g>
+<g transform="translate(215 -74)"><path fill="none" stroke="#faf9ff" stroke-width="17" d="M0 0V89 M97 13C84 -2 35 -1 35 22C35 53 98 31 98 66C98 91 49 91 32 75 M123 89L159 3H166L201 89 M138 62H187 M234 0V89"/></g>
+<text x="70" y="80" fill="#eeeaff" font-family="DejaVu Sans, sans-serif" font-size="29">Your music. In sync. In your terminal.</text></g>
+</svg>
