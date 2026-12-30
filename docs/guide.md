@@ -106,15 +106,18 @@ See [dependencies](dependencies.md) for system packages and
 
 ## Desktop widget
 
+See the [KoolDots walkthrough](kooldots.md) for the wizard, adding a shortcut
+after standalone setup, health checks, monitor placement and rollback.
+
 Try a silent preview in the current terminal with `isai --widget --demo`.
 Run `isai --toggle` to open or close a dedicated Kitty window for
 live playback. The [Hyprland and Waybar guide](../integrations/README.md) includes
 a floating rule, keyboard shortcuts and Wallust setup. Integration is optional.
 
 On an existing Hyprland desktop with Waybar, check the proposed edits using
-`./install.sh --check`. Run `./install.sh` from the source
+`./install.sh --waybar --check`. Run `./install.sh --waybar` from the source
 directory to install the app, back up and edit the desktop files, and reload
-both programs. Add `--no-waybar` to both install commands for a shortcut only. Read the [installer details](../integrations/README.md) first
+both programs. Replace `--waybar` with `--no-waybar` in both commands for a shortcut only. Read the [installer details](../integrations/README.md) first
 if your configuration is generated or uses a custom location. Run
 `./uninstall.sh` to restore unchanged configurations.
 

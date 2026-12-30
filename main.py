@@ -15,6 +15,7 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 from collections.abc import Callable
 from functools import partial
 from pathlib import Path
@@ -75,6 +76,7 @@ CACHE_DIR = app_dir(user_dir("XDG_CACHE_HOME", ".cache"))
 def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="isai",
+        epilog="Desktop commands: isai doctor | integrate | menu | placement | uninstall",
         allow_abbrev=False,
         description="ISAI (இசை) — synchronized lyrics for Linux terminals.",
     )
@@ -112,7 +114,21 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         metavar="DIR",
         help="write local Hyprland and Waybar snippets into a new directory",
     )
+    parser.add_argument("--detached-widget", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--allow-fullscreen",
+        action="store_true",
+        help="allow a separate Kitty window over fullscreen apps",
+    )
+    parser.add_argument(
+        "--idle-close",
+        type=int,
+        default=0,
+        metavar="SECONDS",
+        help="close the widget after this many seconds without playback",
+    )
     mode.add_argument("--widget", action="store_true", help="compact desktop view")
+    mode.add_argument("--open", action="store_true", help="open Kitty widget if absent")
     mode.add_argument("--toggle", action="store_true", help="open or close the Kitty widget")
     mode.add_argument("--waybar", action="store_true", help="stream playback JSON to Waybar")
     mode.add_argument(
@@ -181,7 +197,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="confirm --clear-cache or --prune-cache (default is a dry run)",
     )
     parser.add_argument("--demo", action="store_true", help="silent offline preview")
-    parser.add_argument("--version", action="version", version="%(prog)s 0.20.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.25.0")
     local = parser.add_mutually_exclusive_group()
     local.add_argument(
         "--lrc", type=Path, help="load a local timed file for the first track or demo"
@@ -189,6 +205,9 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     local.add_argument("--tamil-demo", action="store_true", help="silent Tamil typography preview")
     local.add_argument("--languages-demo", action="store_true", help="silent multilingual preview")
     args = parser.parse_args(argv)
+    args.toggle = args.toggle or args.open
+    if args.idle_close < 0 or (args.idle_close and not (args.widget or args.toggle)):
+        parser.error("--idle-close needs --widget, --open or --toggle and a non-negative delay")
     if args.theme_alias is not None and not args.import_theme:
         parser.error("--as requires --import-theme")
     if (args.import_theme or args.export_theme) and (args.check or args.private):
@@ -301,6 +320,7 @@ class CompositionRoot:
         self._commands: queue.Queue[str] = queue.Queue(maxsize=8)
         self._bus = EventBus()
         self._stop = threading.Event()
+        self._hidden = threading.Event()
         enabled = (
             args.widget and settings.app.visualizer if args.visualizer is None else args.visualizer
         )
@@ -335,6 +355,8 @@ class CompositionRoot:
                     no_artwork=self._args.no_artwork or not settings.artwork.show,
                     reload_config=self.reload_config,
                     widget=self._args.widget,
+                    hidden=self._hidden,
+                    idle_close=self._args.idle_close,
                     spectrum=self._spectrum,
                     commands=self._commands,
                 ).run,
@@ -428,7 +450,20 @@ class CompositionRoot:
             if listener is None:
                 self._stop.wait()
             else:
+                next_probe = 0.0
                 while not self._stop.wait(0.1):
+                    if self._args.detached_widget and time.monotonic() >= next_probe:
+                        from wrappers.hyprland import display_state
+
+                        next_probe = time.monotonic() + 2
+                        state = display_state()
+                        if state == "fullscreen" and not self._args.allow_fullscreen:
+                            self._stop.set()
+                            break
+                        if state == "hidden":
+                            self._hidden.set()
+                        else:
+                            self._hidden.clear()
                     try:
                         action = listener.recv(16)
                         if action == b"spectrum":
@@ -573,6 +608,10 @@ def _check(settings: Settings, args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     """Application entry point."""
     raw_args = argv if argv is not None else sys.argv[1:]
+    if raw_args and raw_args[0] in {"doctor", "integrate", "uninstall", "menu", "placement"}:
+        from integrations.commands import desktop_command
+
+        return desktop_command(raw_args)
     args = _parse_args(raw_args)
     if args.list_themes or args.import_theme or args.export_theme:
         themes = ThemeWrapper(
@@ -633,8 +672,9 @@ def main(argv: list[str] | None = None) -> int:
     if (args.toggle or args.toggle_spectrum) and not args.check:
         try:
             toggle(
-                [a for a in raw_args if a not in ("--toggle", "--toggle-spectrum")],
+                [a for a in raw_args if a not in ("--open", "--toggle", "--toggle-spectrum")],
                 spectrum=args.toggle_spectrum,
+                open_only=args.open,
             )
             return 0
         except (OSError, subprocess.CalledProcessError) as exc:

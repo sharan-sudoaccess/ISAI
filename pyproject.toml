@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "isai"
-version = "0.20.0"
+version = "0.25.0"
 description = "Synchronized lyrics for Linux terminals with MPRIS, multilingual rendering and optional Hyprland integration"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -43,9 +43,10 @@ music-aesthetic = "main:main"
 py-modules = ["main"]
 
 [tool.setuptools.packages.find]
-include = ["config*", "wrappers*", "providers*", "renderer*", "animations*", "lyrics*", "cache*", "theme*", "utils*", "services*"]
+include = ["integrations*", "config*", "wrappers*", "providers*", "renderer*", "animations*", "lyrics*", "cache*", "theme*", "utils*", "services*"]
 
 [tool.setuptools.package-data]
+integrations = ["*.lua", "*.conf", "*.json", "*.css", "*.desktop"]
 config = ["*.yaml"]
 services = ["after-hours.png", "*.lrc"]
 

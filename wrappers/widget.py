@@ -13,14 +13,19 @@ def endpoint() -> str:
     return "\0music-aesthetic-" + str(os.getuid()) + "-" + session
 
 
-def toggle(args: list[str], *, spectrum: bool = False) -> None:
+def toggle(args: list[str], *, spectrum: bool = False, open_only: bool = False) -> None:
     # Abstract Linux sockets disappear on exit, even after a crash.
     with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as client:
         try:
-            client.sendto(b"spectrum" if spectrum else b"quit", endpoint())
+            action = b"ping" if open_only else b"spectrum" if spectrum else b"quit"
+            client.sendto(action, endpoint())
             return
         except ConnectionRefusedError:
             pass
+    from wrappers.hyprland import display_state
+
+    if "--allow-fullscreen" not in args and display_state() in ("fullscreen", "unknown"):
+        raise OSError("Widget blocked by fullscreen or unavailable Hyprland display information")
     subprocess.run(
         [
             "kitty",
@@ -39,6 +44,7 @@ def toggle(args: list[str], *, spectrum: bool = False) -> None:
             "window_padding_width=10",
             sys.executable,
             str(Path(__file__).resolve().parents[1] / "main.py"),
+            "--detached-widget",
             "--widget",
             *(["--visualizer"] if spectrum else []),
             *args,

@@ -27,6 +27,9 @@ class AnimationService:
         """Tick the engine until ``stop`` is set."""
         pacer = FramePacer(self._fps)
         while not stop.is_set():
+            if not self._engine.active_count():
+                stop.wait(0.1)
+                continue
             now_ms = time.perf_counter() * 1000.0
             self._engine.tick(now_ms)
             pacer.tick()

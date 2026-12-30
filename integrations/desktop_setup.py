@@ -30,6 +30,17 @@ PACKAGES = {
 }
 
 
+PACKAGES["debian"] = PACKAGES["ubuntu"]
+PACKAGES["opensuse"] = (
+    "zypper install python3 python3-pip kitty playerctl fontconfig libcairo2 "
+    "libpango-1_0-0 libfribidi0 google-noto-sans-fonts google-noto-sans-cjk-fonts "
+    "google-noto-sans-tamil-fonts google-noto-sans-devanagari-fonts "
+    "google-noto-sans-telugu-fonts google-noto-sans-thai-fonts "
+    "google-noto-sans-kannada-fonts google-noto-sans-malayalam-fonts "
+    "google-noto-sans-gurmukhi-fonts google-noto-sans-arabic-fonts google-noto-sans-bengali-fonts"
+)
+
+
 def distro(path: Path = Path("/etc/os-release")) -> str:
     if path.is_file():
         fields = {}
@@ -37,6 +48,10 @@ def distro(path: Path = Path("/etc/os-release")) -> str:
             key, _, value = line.partition("=")
             fields[key] = value.strip().strip(chr(34) + chr(39))
         for name in [fields.get("ID", ""), *fields.get("ID_LIKE", "").split()]:
+            if name.startswith("opensuse-"):
+                return "opensuse"
+            if name in ("linuxmint", "zorin"):
+                return "ubuntu"
             if name in PACKAGES:
                 return name
     return "other"
@@ -119,6 +134,30 @@ def desktop_paths(
     return root, [host, layout, style or base / "style.css"]
 
 
+def check_bindings(root: Path, host: Path, kooldots: bool) -> None:
+    """Catch literal shortcut collisions without evaluating user configuration."""
+    keys = {"M"} if kooldots or root.suffix == ".conf" else {"M", "P"}
+    files = [root, host, root.parent / "configs/system_keybinds.lua"]
+    for path in dict.fromkeys(files):
+        if not path.is_file():
+            continue
+        code = re.sub(r"(?m)^\s*(?:--|#).*", "", path.read_text())
+        chords = re.findall(
+            r"""\b(?:hl\.)?bind\s*\(\s*["']([^"']+)["'](?:\s*,\s*["']([MP])["'])?""",
+            code,
+            re.I,
+        )
+        chords += re.findall(r"(?im)^\s*bind\w*\s*=\s*([^,]+),\s*([MP])\s*,", code)
+        for mods, key in chords:
+            parts = re.split(r"[+\s]+", mods.upper().strip())
+            if not key:
+                key = parts.pop()
+            if key.upper() in keys and set(parts) == {"SUPER", "ALT"}:
+                raise ValueError(
+                    f"Super + Alt + {key} is already bound in {path}. Use manual setup."
+                )
+
+
 def waybar_config(text: str, module: str) -> str:
     """Insert one custom module, preserving comments and all other bar layouts."""
     # Mask comments and strings before matching brackets. Keep byte offsets in
@@ -157,11 +196,24 @@ def waybar_config(text: str, module: str) -> str:
         raise ValueError("Cannot find Waybar module list")
     pos = match.end()
     entry = '"' + MODULE + '"' + ("," if bar["modules-right"] else "")
-    content = module.strip()[1:-1].strip()
+    definition = json.loads(module)[MODULE]
+    if any(
+        isinstance(name, str) and name.split("#")[0] in {"mpris", "custom/playerctl"}
+        for column in ("modules-left", "modules-center", "modules-right")
+        for name in bar.get(column, [])
+    ):
+        # A static button avoids both a second song title and a second playerctl follower.
+        definition = {
+            "format": "♫",
+            "tooltip-format": "Toggle ISAI lyrics",
+            "on-click": definition["on-click"],
+        }
+        print("Existing media module detected. Adding a lyrics button only.")
+    content = json.dumps(MODULE) + ": " + json.dumps(definition, ensure_ascii=False)
     updated = (
         text[:start] + "\n  " + content + ",\n" + text[start:pos] + "\n    " + entry + text[pos:]
     )
-    bar[MODULE] = json.loads(module)[MODULE]
+    bar[MODULE] = definition
     bar["modules-right"].insert(0, MODULE)
     if parse(updated) != original:
         raise ValueError("Waybar edit would change other settings")
@@ -294,7 +346,15 @@ class Installation:
         self.binary = self.env / "bin" / name
         self.snippets = self.base / "desktop"
 
-    def install(self, sources: list[Path], package: Path, *, check: bool, reload: bool) -> None:
+    def install(
+        self,
+        sources: list[Path],
+        package: Path,
+        *,
+        check: bool,
+        reload: bool,
+        attach: bool = False,
+    ) -> None:
         if self.previous:
             raise ValueError(
                 "Music Aesthetic is already installed. Check ./uninstall.sh --check "
@@ -312,7 +372,16 @@ class Installation:
         ):
             raise ValueError(f"Expected a local isai wheel: {package}")
         print(f"Package: {package}\nLauncher: {self.command}", flush=True)
-        for path in (self.active, self.command, self.env, self.snippets):
+        prior = None
+        if attach:
+            if not desktop or self.command != PREFIX.resolve() / "bin/isai":
+                raise ValueError("Integration requires a default standalone installation.")
+            self.uninstall(check=True, reload=False, standalone=True, quiet=True)
+            prior = self.active.read_bytes()
+        reserved = (
+            (self.snippets,) if attach else (self.active, self.command, self.env, self.snippets)
+        )
+        for path in reserved:
             if os.path.lexists(path):
                 raise ValueError(f"Already exists: {path}. No files overwritten.")
         if self.base.is_symlink():
@@ -322,10 +391,12 @@ class Installation:
             raise ValueError("Hyprland, Waybar layout and stylesheet must be separate files")
         originals = [p.read_bytes() for p in paths]
         if desktop:
-            if b"music-aesthetic" in originals[0] or re.search(rb"\bisai\b", originals[0]):
+            active = re.sub(rb"(?m)^\s*(?:--|#).*", b"", originals[0])
+            if b"music-aesthetic" in active or re.search(rb"\bisai\b", active):
                 raise ValueError("Hyprland host already references ISAI or Music Aesthetic")
             print(f"Hyprland entry: {self.root}")
-            print("Check Super + Alt + M for conflicts before installing.")
+            check_bindings(self.root, paths[0], sources[0].name == "user_keybinds.lua")
+            print("Shortcut: Super + Alt + M. Check additional dynamic bindings manually.")
             if self.root.suffix == ".lua" and sources[0].name != "user_keybinds.lua":
                 print("Also check Super + Alt + P (pin).")
             if not waybar:
@@ -353,12 +424,14 @@ class Installation:
         self.base.mkdir(parents=True, mode=0o700, exist_ok=True)
         # Reserve the environment before entering cleanup so a second installer
         # cannot remove a directory it did not create.
-        self.env.mkdir(mode=0o700)
+        if not attach:
+            self.env.mkdir(mode=0o700)
         linked = False
         created_snippets = False
         edits: list[bytes] = []
         try:
-            create_env(self.env, package)
+            if not attach:
+                create_env(self.env, package)
             subprocess.run([str(self.binary), "--check"], check=True)
             if desktop:
                 exported = backup / "export"
@@ -367,10 +440,7 @@ class Installation:
                 created_snippets = True
                 legacy = self.root.suffix == ".conf"
                 if legacy:
-                    include = (
-                        "\n# ISAI\n"
-                        "source = ~/.local/share/isai/desktop/isai.conf\n"
-                    )
+                    include = "\n# ISAI\nsource = ~/.local/share/isai/desktop/isai.conf\n"
                 else:
                     include = (
                         "\n-- ISAI\n"
@@ -380,7 +450,21 @@ class Installation:
                     if sources[0].name == "user_keybinds.lua":
                         # KoolDots reserves Super+Alt+P for the passthrough submap.
                         snippet = exported / SNIPPETS[0]
-                        snippet.write_text(snippet.read_text().split("-- Keep only", 1)[0])
+                        lua = snippet.read_text().split("-- Keep only", 1)[0]
+                        if all(
+                            word in originals[0] for word in (b"local bind =", b"local exec_cmd =")
+                        ):
+                            # KoolDots helpers also register the shortcut in its keybind index.
+                            rule, command = lua.split(
+                                'hl.bind("SUPER + ALT + M", hl.dsp.exec_cmd(', 1
+                            )
+                            command = command.split("),\n", 1)[0]
+                            lua = rule
+                            include += (
+                                f'bind("SUPER ALT", "M", exec_cmd({command}), '
+                                '{ description = "Toggle synchronized lyrics" })\n'
+                            )
+                        snippet.write_text(lua)
                 for name in (*SNIPPETS, LEGACY):
                     (self.snippets / name).write_bytes((exported / name).read_bytes())
                 edits = [originals[0] + include.encode()]
@@ -397,23 +481,29 @@ class Installation:
                 for i, data in enumerate(edits):
                     (backup / f"{i}.installed").write_bytes(data)
             self.command.parent.mkdir(parents=True, exist_ok=True)
-            self.command.symlink_to(self.binary)
-            linked = True
+            if not attach:
+                self.command.symlink_to(self.binary)
+                linked = True
             # Write recovery data before any desktop file changes.
             self.active.write_text(json.dumps(str(backup)))
             apply_configs(paths, originals, edits, reload, self.root)
         except BaseException:
             if linked and self.command.is_symlink() and self.command.readlink() == self.binary:
                 self.command.unlink()
-            self.active.unlink(missing_ok=True)
-            self._remove_files(created_snippets)
+            if prior is None:
+                self.active.unlink(missing_ok=True)
+            else:
+                self.active.write_bytes(prior)
+            self._remove_files(created_snippets, keep_env=attach)
             raise
         print(f"Installed {self.command}")
         if desktop and reload:
             print("Use Super + Alt + M after the desktop loads the updated configuration.")
 
-    def _remove_files(self, desktop: bool, names: tuple[str, ...] = (*SNIPPETS, LEGACY)) -> None:
-        if self.env.exists():
+    def _remove_files(
+        self, desktop: bool, names: tuple[str, ...] = (*SNIPPETS, LEGACY), *, keep_env: bool = False
+    ) -> None:
+        if not keep_env and self.env.exists():
             shutil.rmtree(self.env)
         if desktop and self.snippets.is_dir() and not self.snippets.is_symlink():
             for name in names:
@@ -423,7 +513,9 @@ class Installation:
         if not any(self.base.iterdir()):
             self.base.rmdir()
 
-    def uninstall(self, *, check: bool, reload: bool, standalone: bool = False) -> None:
+    def uninstall(
+        self, *, check: bool, reload: bool, standalone: bool = False, quiet: bool = False
+    ) -> None:
         if not self.active.is_file():
             raise ValueError(f"No installation record at {self.active}")
         # v0.13 and earlier used the same pointer and a list of three paths.
@@ -462,7 +554,8 @@ class Installation:
                     f"{path} changed since installation. Preserve your edits. Backup: {backup}"
                 )
         if check:
-            print(f"Ready to remove {self.command} and restore {len(paths)} desktop files.")
+            if not quiet:
+                print(f"Ready to remove {self.command} and restore {len(paths)} desktop files.")
             return
         apply_configs(paths, edits, originals, reload, root)
         self.command.unlink()
@@ -496,6 +589,8 @@ def main() -> None:
     parser.add_argument(
         "--no-waybar", action="store_true", help="install only the Hyprland integration"
     )
+    parser.add_argument("--waybar", action="store_true", help="opt in to Waybar on KoolDots")
+    parser.add_argument("--wizard", action="store_true", help="choose installation mode")
     parser.add_argument("--hypr-config", type=Path, help="active hyprland.lua or hyprland.conf")
     parser.add_argument("--lua-host", type=Path)
     parser.add_argument("--layout", type=Path)
@@ -504,12 +599,33 @@ def main() -> None:
     if args.packages:
         selected = distro() if args.packages == "auto" else args.packages
         if selected not in PACKAGES:
-            parser.error("Unknown distribution. Choose --packages arch, fedora or ubuntu")
+            parser.error("Unknown distribution. Specify a supported --packages family.")
         print("sudo " + PACKAGES[selected])
         return
+    if args.wizard:
+        if (
+            args.action != "install"
+            or args.prefix
+            or args.standalone
+            or args.waybar
+            or args.no_waybar
+        ):
+            parser.error("Use --wizard alone to select a mode")
+        print("1  Standalone     2  Shortcut only     3  Shortcut and Waybar")
+        mode = input("Installation mode [1]: ").strip() or "1"
+        if mode not in ("1", "2", "3"):
+            parser.error("Choose 1, 2 or 3")
+        args.standalone, args.no_waybar, args.waybar = mode == "1", mode == "2", mode == "3"
+    if args.waybar and args.no_waybar:
+        parser.error("Choose one Waybar mode")
     standalone = args.standalone or args.prefix is not None
     desktop_options = (
-        args.lua_host or args.layout or args.style or args.no_waybar or args.hypr_config
+        args.lua_host
+        or args.layout
+        or args.style
+        or args.no_waybar
+        or args.waybar
+        or args.hypr_config
     )
     if args.action == "uninstall" and (args.wheel or desktop_options):
         parser.error("Uninstall uses the saved installation record")
@@ -531,12 +647,27 @@ def main() -> None:
                 lua_host=args.lua_host,
                 layout=args.layout,
                 style=args.style,
-                waybar=not args.no_waybar,
+                waybar=False,
             )
+            if not args.no_waybar and (
+                args.waybar or args.layout or args.style or paths[0].name != "user_keybinds.lua"
+            ):
+                root, paths = desktop_paths(
+                    config_root(),
+                    root=root,
+                    lua_host=args.lua_host,
+                    layout=args.layout,
+                    style=args.style,
+                )
     target = Installation(args.prefix or PREFIX, root)
     options = {"check": args.check, "reload": not args.no_reload}
     if args.action == "install":
-        target.install(paths, args.wheel.resolve() if args.wheel else ROOT, **options)
+        package = args.wheel.resolve() if args.wheel else ROOT
+        if args.wizard and not args.check:
+            target.install(paths, package, check=True, reload=options["reload"])
+            if input("Install with these settings? [y/N] ").strip().lower() != "y":
+                return
+        target.install(paths, package, **options)
     else:
         target.uninstall(standalone=standalone, **options)
 

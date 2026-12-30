@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ISAI Lyrics
+Comment=Open the lyrics widget using local files only
+TryExec=isai
+Exec=isai --open --private --idle-close 120
+Terminal=false
+Categories=AudioVideo;Audio;

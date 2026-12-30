@@ -53,6 +53,8 @@ docs/dependency-graph.md
 docs/faq.md
 docs/folder-tree.md
 docs/guide.md
+docs/kooldots.md
+docs/performance.md
 docs/roadmap.md
 docs/screenshots/aurora.png
 docs/screenshots/compact.png
@@ -90,7 +92,9 @@ examples/world.lrc
 install.sh
 integrations/README.md
 integrations/__init__.py
+integrations/commands.py
 integrations/desktop_setup.py
+integrations/isai-autostart.desktop
 integrations/isai.conf
 integrations/isai.lua
 integrations/waybar.css
@@ -148,6 +152,7 @@ services/spectrum.py
 services/tamil.lrc
 services/tamil.romanized.lrc
 services/tamil.translation.lrc
+shell.nix
 tests/__init__.py
 tests/fixtures/kugou_download.json
 tests/fixtures/kugou_search.json
@@ -172,6 +177,7 @@ tests/test_gallery.py
 tests/test_image.py
 tests/test_install.py
 tests/test_interface.py
+tests/test_kooldots.py
 tests/test_language_picker.py
 tests/test_layout.py
 tests/test_lrc.py
@@ -220,6 +226,7 @@ wrappers/__init__.py
 wrappers/base.py
 wrappers/cache.py
 wrappers/desktop.py
+wrappers/hyprland.py
 wrappers/image.py
 wrappers/kitty.py
 wrappers/lyrics.py

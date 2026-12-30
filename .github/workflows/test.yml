@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ["archlinux:base", "fedora:44", "ubuntu:24.04", "ubuntu:26.04"]
+        image: ["archlinux:base", "fedora:44", "ubuntu:24.04", "ubuntu:26.04", "debian:13", "opensuse/tumbleweed:latest"]
     container:
       image: ${{ matrix.image }}
     steps:
@@ -46,12 +46,14 @@ jobs:
           set -euo pipefail
           if command -v pacman; then
             pacman -Syu --noconfirm --needed git python python-pip fontconfig cairo pango harfbuzz noto-fonts noto-fonts-cjk playerctl kitty
+          elif command -v zypper; then
+            zypper --non-interactive install git python3 python3-pip kitty playerctl fontconfig libcairo2 libpango-1_0-0 libfribidi0 google-noto-sans-fonts google-noto-sans-cjk-fonts google-noto-sans-{tamil,devanagari,telugu,thai,kannada,malayalam,gurmukhi,arabic,bengali}-fonts
           elif command -v dnf; then
             dnf -y install git python3 python3-pip fontconfig cairo pango harfbuzz google-noto-fonts-all google-noto-sans-cjk-fonts playerctl kitty
           else
             export DEBIAN_FRONTEND=noninteractive
-            apt-get update
-            apt-get install -y git python3 python3-venv fontconfig libpangocairo-1.0-0 libfribidi0 fonts-noto-core fonts-noto-cjk playerctl kitty
+            apt-get -o Acquire::Retries=3 update
+            apt-get -o Acquire::Retries=3 install -y git python3 python3-venv fontconfig libpangocairo-1.0-0 libfribidi0 fonts-noto-core fonts-noto-cjk playerctl kitty
           fi
       - uses: actions/checkout@v6
       - name: Test the distribution Python and the user installer
@@ -64,6 +66,7 @@ jobs:
           ./install.sh --standalone --check
           ./install.sh --standalone
           app="$HOME/.local/bin/isai"
+          "$app" doctor
           "$app" --ui-language ta --private --check
           "$app" --languages-demo --check
           "$app" --export-desktop "$HOME/snippets"

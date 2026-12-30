@@ -43,6 +43,7 @@ def test_export_keeps_existing_files(tmp_path: Path) -> None:
 
 
 def test_spectrum_command(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.delenv("HYPRLAND_INSTANCE_SIGNATURE", raising=False)
     monkeypatch.setenv("WAYLAND_DISPLAY", tmp_path.name)
     with patch("wrappers.widget.subprocess.run") as launch:
         with listen() as listener:

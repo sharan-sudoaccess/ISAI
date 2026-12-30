@@ -23,6 +23,10 @@ Closing the widget leaves the player running.
 
 ![Stacked Kitty widget with artwork and a progress bar](screenshots/widget.png)
 
+Use `isai --open` to leave an existing window open. The
+[desktop guide](kooldots.md#placement-and-fullscreen) explains fullscreen
+protection, idle timeout, saving a position and pinning across workspaces.
+
 ## Pick a layout
 
 Use `isai --widget` inside an existing terminal. Press **f** during playback

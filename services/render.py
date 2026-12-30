@@ -93,9 +93,13 @@ class RenderService:
         visuals: VisualConfig = VisualConfig(),
         policy: AccessPolicy | None = None,
         theme_favorites: tuple[str, ...] = (),
+        hidden: threading.Event | None = None,
+        idle_close: int = 0,
     ) -> None:
         self._policy = policy or AccessPolicy(Settings(), offline=demo)
         self._widget = widget
+        self._hidden = hidden
+        self._idle_close = idle_close
         self._player_name = app.player if not demo else "auto"
         self._visuals = visuals
         self._art_motion = ArtworkMotion()
@@ -186,12 +190,15 @@ class RenderService:
         self._handlers[kind] = handler
         self._bus.subscribe(kind, self._events.put)
 
-    def _drain_events(self) -> None:
+    def _drain_events(self) -> bool:
+        changed = False
         while True:
             try:
                 event = self._events.get_nowait()
             except queue.Empty:
-                return
+                return changed
+            if event.type != EventType.POSITION or event.payload.playing != self._clock.playing():
+                changed = True
             self._handlers[event.type](event)
 
     def _on_track_changed(self, event: Event) -> None:
@@ -334,23 +341,44 @@ class RenderService:
         self._enter_terminal()
         try:
             pacer = FramePacer(self._fps)
+            idle_since = time.monotonic()
+            refresh = 0.0
             while not stop.is_set():
                 now_ms = time.perf_counter() * 1000.0
-                self._drain_events()
+                pending = self._drain_events()
                 if self._theme.name == "wallust" and now_ms >= self._palette_check:
                     self._palette_check = now_ms + 1000
                     self._refresh_palette()
-                self._handle_input(stop)
+                changed = self._handle_input(stop)
+                active = bool(self._menu or self._matches or self._shortcuts)
+                if self._clock.playing() or active or changed:
+                    idle_since = time.monotonic()
+                elif self._idle_close and time.monotonic() - idle_since >= self._idle_close:
+                    stop.set()
+                    break
+                if self._hidden and self._hidden.is_set():
+                    stop.wait(0.2)
+                    refresh = 0
+                    continue
                 self._screen.set_mouse(
                     self._uses_widget()
                     or self._menu is not None
                     or self._matches is not None
                     or self._shortcuts is not None
                 )
-                if self._screen.handle_resize():
+                resized = self._screen.handle_resize()
+                if resized:
                     width, height = self._screen.size()
                     self._layout.resize(width, height)
                     self._bus.publish(EventType.WINDOW_RESIZED)
+                if not (self._clock.playing() or active):
+                    live = self._spectrum and self._spectrum.enabled and not self._demo
+                    if not (changed or resized or pending) and now_ms < refresh:
+                        stop.wait(0.04)
+                        continue
+                    refresh = now_ms + (100 if live else 1500)
+                else:
+                    refresh = 0
                 frame = self._build_frame(now_ms)
                 self._screen.repaint(frame)
                 self._clicks = frame.clicks
@@ -677,8 +705,9 @@ class RenderService:
 
     # -- input --------------------------------------------------------------------
 
-    def _handle_input(self, stop: threading.Event) -> None:
-        for item in self._input.feed(self._read_keys(), time.monotonic(), arrows=True):
+    def _handle_input(self, stop: threading.Event) -> bool:
+        items = self._input.feed(self._read_keys(), time.monotonic(), arrows=True)
+        for item in items:
             key = self._clicks.get(item, "") if isinstance(item, tuple) else item
             if self._shortcuts:
                 if self._shortcuts.handle(key):
@@ -760,6 +789,7 @@ class RenderService:
                 self._cycle_theme()
             elif key == "r":
                 self._reload()
+        return bool(items)
 
     def _close_matches(self) -> None:
         if self._matches:

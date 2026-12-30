@@ -17,6 +17,11 @@ environment or validate the full compositor configuration.
 
 ## JaKooLit and KoolDots
 
+With a detected `user_keybinds.lua`, the default install adds a shortcut and
+floating rule only. Use `--waybar` to include the bar. Other layouts keep the
+combined default. The [KoolDots walkthrough](../docs/kooldots.md) explains the wizard,
+`isai integrate`, optional Rofi menu and saved monitor placement.
+
 The installer detects files on disk, independent of the distribution name.
 Choose the same Hyprland version and dotfiles branch that already work for
 your desktop. For Ubuntu, check the [distribution-specific branches](https://github.com/LinuxBeginnings/Ubuntu-Hyprland).
@@ -51,8 +56,8 @@ the target paths without modifying files.
 
 ```sh
 # Hyprland shortcut and Waybar module
-./install.sh --check
-./install.sh
+./install.sh --waybar --check
+./install.sh --waybar
 ```
 
 ```sh
@@ -150,6 +155,10 @@ and 56% of its height. Adjust the 44-pixel top offset for a taller bar. **Super 
 workspaces. Remove the dofile line to undo the integration.
 
 ## Waybar
+
+Automatic setup adds a static lyrics button when the selected bar directly
+lists `mpris` or `custom/playerctl`. The manual snippets below provide the
+full track module. Check your current modules before adding another title.
 
 To keep Waybar, its mouse controls and the widget on one player, generate
 a fresh set of snippets before following the manual steps below.

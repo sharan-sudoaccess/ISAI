@@ -372,3 +372,19 @@ def test_isai_refuses_duplicate_widget() -> None:
             '{"modules-right":["custom/music-aesthetic"]}',
             (setup.ROOT / "integrations/waybar.json").read_text(),
         )
+
+
+def test_attach_rollback_keeps_standalone_install(
+    app: setup.Installation, configs: list[Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(setup, "PREFIX", app.command.parent.parent)
+    app.install([], setup.ROOT, check=False, reload=False)
+    before = [p.read_bytes() for p in configs]
+    record = app.active.read_bytes()
+    monkeypatch.setattr(setup, "verify", Mock(side_effect=[None, ValueError("bad rule")]))
+    with pytest.raises(ValueError, match="bad rule"):
+        app.install(configs, setup.ROOT, check=False, reload=False, attach=True)
+    assert app.active.read_bytes() == record
+    assert [p.read_bytes() for p in configs] == before
+    assert app.command.read_text() == "mock launcher" and not app.snippets.exists()
+    app.uninstall(check=False, reload=False, standalone=True)

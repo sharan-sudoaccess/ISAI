@@ -13,6 +13,7 @@ from wrappers.widget import listen, toggle
 
 
 def test_toggle_only_closes_own_widget(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("HYPRLAND_INSTANCE_SIGNATURE", raising=False)
     monkeypatch.setenv("WAYLAND_DISPLAY", f"test-{os.getpid()}")
     with patch("wrappers.widget.subprocess.run") as launch:
         toggle(["--demo"])

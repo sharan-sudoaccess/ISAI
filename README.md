@@ -48,6 +48,8 @@ supports artwork and shaped text. Other terminals use native text rendering.
 | Arch Linux | [pacman](docs/dependencies.md#arch-linux) | Arch base container |
 | Fedora | [dnf](docs/dependencies.md#fedora) | Fedora 44 |
 | Ubuntu | [apt](docs/dependencies.md#ubuntu) | 24.04 and 26.04 LTS |
+| Debian | [apt](docs/dependencies.md#debian-and-opensuse) | Debian 13 |
+| openSUSE | [zypper](docs/dependencies.md#debian-and-opensuse) | Tumbleweed |
 
 [CI](https://github.com/sharan-sudoaccess/ISAI/actions/workflows/test.yml) checks installation
 in containers. Desktop integration depends on your compositor and configuration.
@@ -231,22 +233,24 @@ Explore [all controls](docs/guide.md#controls), [themes](docs/guide.md#theme-gal
 
 ## Hyprland and Waybar
 
-Desktop integration is optional. If you installed the standalone app above,
-use [manual snippets](integrations/README.md#generate-local-snippets).
-For a fresh integrated install, preview the files first.
+**Using KoolDots?** The [v0.25.0 preview guide](docs/kooldots.md) covers
+setup, Rofi, fullscreen behavior, placement, optional autostart and removal.
+Use a checkout of this branch or the preview ZIP for the new commands.
+The v0.20.0 stable ZIP uses the [previous installer](https://github.com/sharan-sudoaccess/ISAI/blob/v0.20.0/integrations/README.md).
 
-```sh
-./install.sh --check
-```
+Already installed the standalone preview at the default location? Run
+`isai doctor`, then `isai integrate --check`. Review the files before
+`isai integrate --apply`. Add `--waybar` to both integration commands
+for a bar control.
 
-Review the paths and **Super + Alt + M** shortcut before running
-`./install.sh`. This backs up and edits the selected desktop files, then reloads Hyprland and Waybar.
-The [desktop guide](integrations/README.md#jakoolit-and-kooldots) covers
-JaKooLit Hyprlang, LinuxBeginnings KoolDots Lua, custom layouts, and rollback.
+For a fresh installation choose one option in `./install.sh --wizard --check`,
+then use `./install.sh --wizard` to install. The installer backs up the selected
+files before editing and reloading. See [desktop setup](integrations/README.md)
+for JaKooLit Hyprlang, current KoolDots Lua and custom layouts.
 
-After installation, press **Super + Alt + M** to open or close the widget.
-For a fresh installation without Waybar, use `./install.sh --no-waybar --check`
-followed by `./install.sh --no-waybar`.
+**Super + Alt + M** opens or closes the widget. When the selected bar already
+lists MPRIS or custom/playerctl, the installer adds a **♫** button that
+only toggles lyrics. Otherwise you get the following controls.
 
 | On the Waybar song title | Action |
 | --- | --- |

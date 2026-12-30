@@ -2,7 +2,14 @@
 
 [Release downloads](https://github.com/sharan-sudoaccess/ISAI/releases) · [Roadmap](docs/roadmap.md)
 
-## Unreleased
+## 0.25.0 preview
+
+- Added a guided installer, `isai doctor`, standalone integration, removal
+  previews and [KoolDots setup](docs/kooldots.md) with optional Waybar and Rofi.
+- Added fullscreen checks, monitor-relative placement, `--open`, idle close
+  and an optional XDG startup example.
+- Reduced [paused widget CPU use](docs/performance.md) and skipped hidden repaints.
+- Extended package checks to Debian and openSUSE and added a Nix development shell.
 
 - Added a multilingual README, an eight-language [example](examples/world.lrc),
   a waveform logo and seven [silent demos](docs/demos.md).

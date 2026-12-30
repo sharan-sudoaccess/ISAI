@@ -33,6 +33,20 @@ Keep your existing compositor packages and dotfiles. Install Waybar only if
 you want the bar integration. CAVA is optional and needs a working audio
 backend. The app can run without it using `--no-visualizer`.
 
+### Debian and openSUSE
+
+Use `./install.sh --packages debian` for Debian 13 or
+`./install.sh --packages opensuse` for Tumbleweed. Review the printed
+command before running it. Linux Mint and Zorin use Ubuntu package hints.
+Check Python 3.12 or newer on derivatives. Rofi is optional for `isai menu`.
+
+### Nix development shell
+
+The [experimental shell](../shell.nix) uses the local nixpkgs channel.
+From a source checkout try `nix-shell --run 'uv run --no-project --python python3 --with-requirements requirements.txt python main.py --languages-demo --check'`.
+Install Noto fonts in the host configuration. This environment has not
+been tested on NixOS. It leaves desktop configuration to the user.
+
 ### Arch Linux
 
 On an up-to-date system, install the following packages. See the Arch
