@@ -10,7 +10,7 @@ app:
   transparency: 0.25
 
 visuals:
-  view: auto          # auto | fullscreen | minimal | compact
+  view: auto          # auto | fullscreen | minimal | compact | lyrics
   spectrum: bars      # bars | mirror | dots | wave
   background: auto     # auto | aurora | tides | solid
   contrast: normal    # normal | high

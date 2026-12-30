@@ -201,13 +201,22 @@ class Frame:
             if elapsed >= 160:
                 return
             start = line.spans[i - 1][1] if i else 0
-            for y, label in self.labels.items():
-                if not label.highlight or label.source_start >= end:
-                    continue
-                local = max(0, start - label.source_start)
-                if local < label.highlight:
-                    self.labels[y] = replace(label, transition=(local, (elapsed // 20 + 1) / 9))
+            break
+        else:
             return
+
+        def fade(label: Label) -> Label:
+            if not label.highlight or label.source_start >= end:
+                return label
+            local = max(0, start - label.source_start)
+            if local < label.highlight:
+                return replace(label, transition=(local, (elapsed // 20 + 1) / 9))
+            return label
+
+        for y, label in self.labels.items():
+            self.labels[y] = fade(label)
+        for j, (y, label) in enumerate(self.extra_labels):
+            self.extra_labels[j] = (y, fade(label))
 
     def fill(self, style: Style) -> None:
         """Fill the whole frame with ``style`` blank cells."""

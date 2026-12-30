@@ -82,7 +82,7 @@ def test_countdown_does_not_cover_late_words_or_normal_lines() -> None:
 @pytest.mark.parametrize("widget", [False, True])
 def test_gap_and_seek_in_both_views(widget: bool) -> None:
     service = _make_render_service()
-    service._widget = widget
+    service._apply_visuals(replace(service._visuals, view="auto" if widget else "lyrics"))
     lyrics = decode("[00:08]Hello\n[00:12]World")
     service._bus.publish(EventType.PLAYER_AVAILABLE)
     service._bus.publish(EventType.TRACK_CHANGED, _track())
@@ -119,6 +119,15 @@ def test_wrapped_word_color_transition(name: str, text: str) -> None:
     assert frame.labels[2].transition and frame.labels[2].transition[0] == 0
     intermediate = render_label(frame.labels[2], (10, 21))
     assert intermediate and final and intermediate != final
+
+
+def test_lyric_fades_beside_shaped_track_title() -> None:
+    frame = Frame(100, 30)
+    frame.label(18, "Title", Style(), 4, 38, shaped=True)
+    frame.label(18, "வணக்கம்", Style(), 42, 96, shaped=True, highlight=7)
+    frame.fade_word(LyricLine(0, "வணக்கம்", spans=((1000, 7),)), 1020)
+    assert frame.labels[18].transition is None
+    assert frame.extra_labels[0][1].transition is not None
 
 
 def test_graphic_scroll_and_terminal_fallback(monkeypatch: pytest.MonkeyPatch) -> None:

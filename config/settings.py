@@ -14,7 +14,7 @@ from config.languages import LANGUAGES
 from utils.errors import ConfigError
 
 VISUAL_OPTIONS = {
-    "view": ("auto", "fullscreen", "minimal", "compact"),
+    "view": ("auto", "fullscreen", "minimal", "compact", "lyrics"),
     "spectrum": ("bars", "mirror", "dots", "wave"),
     "motion": ("cinematic", "subtle", "off"),
     "contrast": ("normal", "high"),

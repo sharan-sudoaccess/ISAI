@@ -3,7 +3,7 @@
 [Home](../README.md) · [Widget controls](widgets.md) · [Other Hyprland layouts](../integrations/README.md)
 
 ISAI is an independent project. You can try it without changing your dots.
-These steps use the v0.25.0 preview or a checkout of this branch. Keep
+These steps use the v0.26.0 preview or a checkout of this branch. Keep
 the source folder for recovery. Use your existing compositor and bar.
 
 ## Try it first

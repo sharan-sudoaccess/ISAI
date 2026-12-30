@@ -127,7 +127,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         metavar="SECONDS",
         help="close the widget after this many seconds without playback",
     )
-    mode.add_argument("--widget", action="store_true", help="compact desktop view")
+    mode.add_argument("--widget", action="store_true", help="widget mode with optional spectrum")
     mode.add_argument("--open", action="store_true", help="open Kitty widget if absent")
     mode.add_argument("--toggle", action="store_true", help="open or close the Kitty widget")
     mode.add_argument("--waybar", action="store_true", help="stream playback JSON to Waybar")
@@ -197,7 +197,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="confirm --clear-cache or --prune-cache (default is a dry run)",
     )
     parser.add_argument("--demo", action="store_true", help="silent offline preview")
-    parser.add_argument("--version", action="version", version="%(prog)s 0.25.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.26.0")
     local = parser.add_mutually_exclusive_group()
     local.add_argument(
         "--lrc", type=Path, help="load a local timed file for the first track or demo"
@@ -354,7 +354,6 @@ class CompositionRoot:
                     theme_accent=settings.theme.accent,
                     no_artwork=self._args.no_artwork or not settings.artwork.show,
                     reload_config=self.reload_config,
-                    widget=self._args.widget,
                     hidden=self._hidden,
                     idle_close=self._args.idle_close,
                     spectrum=self._spectrum,

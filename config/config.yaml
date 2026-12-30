@@ -13,7 +13,7 @@ app:
   transparency: 0.25   # backdrop tint transparency, 0.0 to 1.0
 
 visuals:
-  view: auto          # auto | fullscreen | minimal | compact
+  view: auto          # auto | fullscreen | minimal | compact | lyrics
   spectrum: bars      # bars | mirror | dots | wave
   background: auto     # auto | aurora | tides | solid
   contrast: normal    # normal | high

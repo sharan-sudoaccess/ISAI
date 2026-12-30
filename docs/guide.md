@@ -215,7 +215,7 @@ that include lyrics. Use `i` to choose English or Tamil menus independently.
 The app does not translate lyrics or guarantee a match.
 
 [See right-to-left highlighting](screenshots/rtl.png),
-[the standard view](screenshots/languages-standard.png) or
+[the lyrics-only view](screenshots/languages-standard.png) or
 [the settings menu](screenshots/settings.png).
 
 ## Tamil and local lyrics
@@ -323,7 +323,7 @@ starts CAVA.
 
 Press `v` to stop or start monitoring. Launch with `--no-visualizer` or set
 `visualizer: false` under `app` to start the widget without monitoring.
-For the standard lyrics view, opt in with `isai --visualizer`.
+For the default player, opt in with `isai --visualizer`.
 If CAVA is unavailable the rest of the interface still works.
 
 ## Quick start
@@ -350,7 +350,7 @@ If you also have a video open, run this in Kitty to keep lyrics and
 playback controls on Spotify and leave audio monitoring off.
 
 ```sh
-isai --player spotify --widget --view fullscreen --no-visualizer
+isai --player spotify --no-visualizer
 ```
 
 Use `playerctl -l` to find another player name. The name is case-sensitive.

@@ -7,6 +7,17 @@ import sys
 from pathlib import Path
 
 
+def widget_class() -> str:
+    """Use the class targeted by a managed desktop, even from a source checkout."""
+    local = Path.home() / ".local"
+    for name in ("isai", "music-aesthetic"):
+        record = local / "state" / name / "installed.json"
+        rule = local / "share" / name / "desktop" / f"{name}.lua"
+        if record.is_file() and rule.is_file():
+            return name
+    return "music-aesthetic" if Path(sys.prefix).parent.name == "music-aesthetic" else "isai"
+
+
 def endpoint() -> str:
     session = os.environ.get("WAYLAND_DISPLAY", "default")
     # Share the endpoint with widgets that were open during the rename.
@@ -31,7 +42,7 @@ def toggle(args: list[str], *, spectrum: bool = False, open_only: bool = False) 
             "kitty",
             "--detach",
             "--class",
-            "music-aesthetic" if Path(sys.prefix).parent.name == "music-aesthetic" else "isai",
+            widget_class(),
             "--title",
             "ISAI",
             "-o",

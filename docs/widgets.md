@@ -29,8 +29,10 @@ protection, idle timeout, saving a position and pinning across workspaces.
 
 ## Pick a layout
 
-Use `isai --widget` inside an existing terminal. Press **f** during playback
-to cycle the [four layouts](../assets/demos/layouts.gif).
+In v0.26.0, `isai --player spotify --no-visualizer` opens
+the responsive player in your terminal. Press **f** to cycle views.
+Use `--view lyrics` for the original centered lyrics. The
+[layout demo](../assets/demos/layouts.gif) shows the four player layouts.
 
 | View | Best for |
 | --- | --- |
@@ -38,9 +40,12 @@ to cycle the [four layouts](../assets/demos/layouts.gif).
 | Fullscreen | Reading from across the room. Maximize Kitty to fill the monitor. |
 | Minimal | A single line and timeline with no cover. |
 | Compact | Keeping the controls and a little context in a smaller window. |
+| Lyrics | Centered lyrics with a small cover and progress bar. |
 
 To start with a particular layout, use `isai --widget --view compact`.
 To save it, open **s → 3 Visuals**, change the view and press **Enter**.
+
+![Wide player with album artwork and Tamil demo captions](screenshots/player-wide.png)
 
 ## Control playback
 

@@ -2,6 +2,13 @@
 
 [Release downloads](https://github.com/sharan-sudoaccess/ISAI/releases) · [Roadmap](docs/roadmap.md)
 
+## 0.26.0 preview
+
+- The default player now shows album art, lyrics, a clickable timeline and playback controls. Wide windows use two columns when a cover is available.
+- Choose `--view lyrics` to restore the original centered layout or press **f** to cycle views.
+- Improved title sizing and word highlighting when track details and lyrics share a row.
+- Fixed tiled previews on Hyprland desktops with a managed Music Aesthetic floating rule.
+
 ## 0.25.0 preview
 
 - Added a guided installer, `isai doctor`, standalone integration, removal

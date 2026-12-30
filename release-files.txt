@@ -70,6 +70,7 @@ docs/screenshots/languages.png
 docs/screenshots/matches.png
 docs/screenshots/minimal.png
 docs/screenshots/palette.png
+docs/screenshots/player-wide.png
 docs/screenshots/privacy.png
 docs/screenshots/rtl.png
 docs/screenshots/settings-tiny.png

@@ -12,6 +12,31 @@ from utils.errors import ConfigError
 from wrappers.widget import listen, toggle
 
 
+def test_preview_uses_managed_window_class(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("WAYLAND_DISPLAY", tmp_path.name)
+    monkeypatch.delenv("HYPRLAND_INSTANCE_SIGNATURE", raising=False)
+    monkeypatch.setattr("sys.prefix", str(tmp_path / ".venv"))
+
+    def launched_class() -> str:
+        with patch("wrappers.widget.subprocess.run") as launch:
+            toggle(["--demo"])
+        command: list[str] = launch.call_args.args[0]
+        return command[command.index("--class") + 1]
+
+    assert launched_class() == "isai"
+    for name in ("music-aesthetic", "isai"):
+        record = tmp_path / ".local" / "state" / name / "installed.json"
+        record.parent.mkdir(parents=True)
+        record.write_text('"backup"')
+        if name == "music-aesthetic":
+            assert launched_class() == "isai"  # Standalone install without rules
+        rule = tmp_path / ".local" / "share" / name / "desktop" / f"{name}.lua"
+        rule.parent.mkdir(parents=True)
+        rule.touch()
+        assert launched_class() == name
+
+
 def test_toggle_only_closes_own_widget(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("HYPRLAND_INSTANCE_SIGNATURE", raising=False)
     monkeypatch.setenv("WAYLAND_DISPLAY", f"test-{os.getpid()}")

@@ -179,15 +179,20 @@ def test_wrapped_widget_reserves_space(size: tuple[int, int]) -> None:
         cell=(10, 21),
         slide=0.2,
     )
-    focus = [(y, label) for y, label in frame.labels.items() if label.bold]
+    labels = sorted([*frame.labels.items(), *frame.extra_labels], key=lambda pair: pair[0])
+    focus = [(y, label) for y, label in labels if label.highlight is not None]
     assert 2 <= len(focus) <= 3
     assert " ".join(label.text for y, label in focus) == text
     assert focus[0][1].highlight == 6 and focus[-1][1].highlight == 0
-    occupied: set[int] = set()
-    for y, label in frame.labels.items():
-        rows = set(range(y, y + label.rows))
-        assert not rows.intersection(occupied)
-        occupied.update(rows)
+    occupied: set[tuple[int, int]] = set()
+    for y, label in labels:
+        cells = {
+            (col, row)
+            for row in range(y, y + label.rows)
+            for col in range(label.left, label.left + label.width)
+        }
+        assert occupied.isdisjoint(cells)
+        occupied.update(cells)
         assert y + label.rows <= (height - 4 if height >= 14 else height)
         box = frame.artwork_placement
         if box and y < box.y + box.height_cells:

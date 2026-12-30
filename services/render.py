@@ -82,7 +82,6 @@ class RenderService:
         theme_name: str = "spotify",
         theme_accent: str | None = None,
         no_artwork: bool = False,
-        widget: bool = False,
         spectrum: Spectrum | None = None,
         commands: queue.Queue[str] | None = None,
         reload_config: Callable[[], Settings] | None = None,
@@ -97,7 +96,6 @@ class RenderService:
         idle_close: int = 0,
     ) -> None:
         self._policy = policy or AccessPolicy(Settings(), offline=demo)
-        self._widget = widget
         self._hidden = hidden
         self._idle_close = idle_close
         self._player_name = app.player if not demo else "auto"
@@ -389,7 +387,7 @@ class RenderService:
     # -- frame composition ---------------------------------------------------------
 
     def _uses_widget(self) -> bool:
-        return self._widget or self._visuals.view != "auto"
+        return self._visuals.view != "lyrics"
 
     def _update_display(self) -> None:
         self._display = display_theme(self._theme, self._visuals.contrast)

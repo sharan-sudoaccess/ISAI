@@ -123,10 +123,13 @@ isai --toggle --player spotify --no-visualizer
 Run the same command again to close the widget. If a widget is already
 open, close it first to launch with different options.
 
+The [v0.26.0 preview](https://github.com/sharan-sudoaccess/ISAI/releases/tag/v0.26.0) includes the [responsive player](docs/screenshots/player-wide.png) by default.
+
 | Where you want lyrics | Command |
 | --- | --- |
-| Standard terminal view | `isai` |
-| Widget layout in the current terminal | `isai --widget` |
+| Responsive player with artwork and controls | `isai` |
+| Original centered lyrics (v0.26+) | `isai --view lyrics` |
+| Player with the configured widget spectrum | `isai --widget` |
 | Separate Kitty window | `isai --toggle` |
 | Toggle the widget spectrum or open the widget | `isai --toggle-spectrum` |
 | Separate window with a silent preview | `isai --toggle --demo` |
@@ -233,7 +236,7 @@ Explore [all controls](docs/guide.md#controls), [themes](docs/guide.md#theme-gal
 
 ## Hyprland and Waybar
 
-**Using KoolDots?** The [v0.25.0 preview guide](docs/kooldots.md) covers
+**Using KoolDots?** The [v0.26.0 preview guide](docs/kooldots.md) covers
 setup, Rofi, fullscreen behavior, placement, optional autostart and removal.
 Use a checkout of this branch or the preview ZIP for the new commands.
 The v0.20.0 stable ZIP uses the [previous installer](https://github.com/sharan-sudoaccess/ISAI/blob/v0.20.0/integrations/README.md).

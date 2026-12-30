@@ -211,11 +211,37 @@ def test_render_drains_track_and_position_in_order() -> None:
     assert service._track is None and service._bg_png is None
 
 
+def test_default_player_resizes_and_keeps_lyrics_view_available() -> None:
+    from config.settings import VisualConfig
+    from lyrics.model import LyricLine
+
+    service = _make_render_service()
+    track = _track()
+    service._bus.publish(EventType.PLAYER_AVAILABLE)
+    service._bus.publish(EventType.TRACK_CHANGED, track)
+    lyrics = Lyrics((LyricLine(0, "காலை வெளிச்சம்"),), "test")
+    service._bus.publish(EventType.LYRICS_LOADED, (track, lyrics))
+    service._bus.publish(EventType.ARTWORK_READY, Artwork("a", b"cover", b"bg"))
+    service._bus.publish(EventType.POSITION, _playback(False))
+    service._drain_events()
+    for width, height in ((160, 45), (86, 22), (60, 25)):
+        service._layout.resize(width, height)
+        frame = service._build_frame(time.perf_counter() * 1000)
+        art = frame.artwork_placement
+        assert art is not None
+        caption = next(label for label in frame.labels.values() if label.text == "காலை வெளிச்சம்")
+        if width >= 86:
+            assert caption.left >= art.x + art.width_cells
+        assert {"p", " ", "n", "s", "seek:0"} <= set(frame.clicks.values())
+    service._apply_visuals(VisualConfig(view="lyrics"))
+    assert not service._uses_widget()
+    assert not service._build_frame(1).clicks
+
+
 def test_widget_seek_pause_and_track_reset() -> None:
     from lyrics.model import LyricLine
 
     service = _make_render_service()
-    service._widget = True
     track = _track()
     service._on_track_changed(_event(EventType.TRACK_CHANGED, track))
     lines = tuple(LyricLine(n * 1000, f"Line {n}") for n in range(6))

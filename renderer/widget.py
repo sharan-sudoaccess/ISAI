@@ -187,13 +187,15 @@ def widget_frame(
     if minimal:
         header = "  ·  ".join(item for item in (title, artist) if item)
         put(1, header or "ISAI", muted, margin, right, center=True)
-    elif full and wide:
+    elif wide:
         put(title_row, title or "ISAI", normal, meta_x, meta_end, bold=True, rows=2)
         put(title_row + 2, artist or "Waiting for a media player", muted, meta_x, meta_end)
+        if album and not full and title_row + 3 < height - 4:
+            put(title_row + 3, album, muted, meta_x, meta_end)
     else:
         put(title_row, title or "ISAI", normal, meta_x, meta_end, bold=True)
         put(title_row + 1, artist or "Waiting for a media player", muted, meta_x, meta_end)
-    if album and not minimal and not (full and wide) and (wide or title_row + 2 < lyric_top - 1):
+    if album and not minimal and not wide and title_row + 2 < lyric_top - 1:
         put(title_row + 2, album, muted, meta_x, meta_end)
 
     if levels:
