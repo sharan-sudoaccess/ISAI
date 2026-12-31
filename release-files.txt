@@ -25,6 +25,8 @@ assets/demos/lyrics.gif
 assets/demos/settings.gif
 assets/demos/spectrum.gif
 assets/demos/themes.gif
+assets/demos/wallust-theme.gif
+assets/demos/widget-toggle.gif
 assets/demos/widget.gif
 assets/logo.svg
 assets/social-preview.png
@@ -47,6 +49,7 @@ config/tamil_ui.py
 docs/api-contracts.md
 docs/architecture.md
 docs/class-diagram.md
+docs/compatibility.md
 docs/configuration.md
 docs/demos.md
 docs/dependencies.md
@@ -54,6 +57,7 @@ docs/dependency-graph.md
 docs/faq.md
 docs/folder-tree.md
 docs/guide.md
+docs/hyprland.md
 docs/kooldots.md
 docs/performance.md
 docs/roadmap.md
@@ -65,6 +69,8 @@ docs/screenshots/gallery-wide.png
 docs/screenshots/gallery.png
 docs/screenshots/gap.png
 docs/screenshots/hindi.png
+docs/screenshots/hyprland-floating.png
+docs/screenshots/hyprland-waybar.png
 docs/screenshots/language-picker.png
 docs/screenshots/languages-standard.png
 docs/screenshots/languages.png
@@ -84,6 +90,8 @@ docs/screenshots/tamil-wrapped.png
 docs/screenshots/tamil.png
 docs/screenshots/tides.png
 docs/screenshots/visuals-menu.png
+docs/screenshots/wallust-dark.png
+docs/screenshots/wallust-light.png
 docs/screenshots/wide.png
 docs/screenshots/widget.png
 docs/sequence-diagram.md

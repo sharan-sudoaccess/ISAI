@@ -11,7 +11,7 @@
 Spotify, VLC or another MPRIS player. Follow each line in your terminal
 or bring up a separate Kitty widget with album artwork and a live spectrum.
 
-[Install](#install) · [Quick start](#quick-start) · [Widgets](#desktop-widget) · [Languages](#languages) · [Controls](#controls) · [Themes](#themes-and-visualizers) · [FAQ](docs/faq.md) · [User guide](docs/guide.md)
+[Install](#install) · [Quick start](#quick-start) · [Widgets](#desktop-widget) · [Hyprland](#hyprland-and-waybar) · [Languages](#languages) · [Controls](#controls) · [Themes](#themes-and-visualizers) · [FAQ](docs/faq.md) · [User guide](docs/guide.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/wide.png">
@@ -60,8 +60,8 @@ supports artwork and shaped text. Other terminals use native text rendering.
 | Debian | [apt](docs/dependencies.md#debian-and-opensuse) | Debian 13 |
 | openSUSE | [zypper](docs/dependencies.md#debian-and-opensuse) | Tumbleweed |
 
-[CI](https://github.com/sharan-sudoaccess/ISAI/actions/workflows/test.yml) checks installation
-in containers. Desktop integration depends on your compositor and configuration.
+See [compatibility and test coverage](docs/compatibility.md) for package, installer
+and desktop checks.
 Moving from Music Aesthetic? Read the [upgrade guide](docs/guide.md#upgrading-from-music-aesthetic).
 
 Clone the project or extract the [latest source ZIP](https://github.com/sharan-sudoaccess/ISAI/releases/latest/download/isai-source.zip).
@@ -244,6 +244,10 @@ Explore [all controls](docs/guide.md#controls), [themes](docs/guide.md#theme-gal
 [troubleshooting](docs/guide.md#data-and-troubleshooting).
 
 ## Hyprland and Waybar
+
+[![Floating ISAI lyrics on Hyprland with a Waybar button](docs/screenshots/hyprland-floating.png)](docs/hyprland.md)
+
+[Set up floating lyrics](docs/hyprland.md) · [Watch the toggle](assets/demos/widget-toggle.gif) · [Compare Wallust colors](docs/hyprland.md#follow-wallust-colors)
 
 **Using KoolDots?** The [v0.27.1 preview guide](docs/kooldots.md) covers
 setup, Rofi, fullscreen behavior, placement, optional autostart and removal.

@@ -6,6 +6,18 @@ These silent recordings use synthetic captions and a simulated spectrum.
 Expand a section to see a loop. Commands assume an installed copy of ISAI.
 
 <details>
+<summary>Toggle floating lyrics on Hyprland and change Wallust colors</summary>
+
+[Setup and still images](hyprland.md). The custom Waybar button toggles
+the silent preview. The second clip shows the same paused window as its
+Kitty palette changes.
+
+![Waybar opens and closes a floating ISAI window](../assets/demos/widget-toggle.gif)
+
+![ISAI switches from dark to light and back as Wallust updates](../assets/demos/wallust-theme.gif)
+</details>
+
+<details>
 <summary>Follow multilingual captions</summary>
 
 From the source checkout, run `isai --widget --demo --lrc examples/world.lrc`.
