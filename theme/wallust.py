@@ -47,4 +47,4 @@ def apply_wallust(theme: Theme, accent: str | None) -> Theme:
         dim=colors.get("color7", fg),
         border=colors.get("color8", fg),
     )
-    return replace(theme, palette=palette)
+    return replace(theme, palette=palette, fixed_colors=True)

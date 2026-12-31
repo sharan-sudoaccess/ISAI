@@ -1,0 +1,42 @@
+name: Native packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["packaging/**", ".github/workflows/native.yml", "pyproject.toml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: 'ubuntu:24.04', name: ubuntu24 }
+          - { image: 'ubuntu:26.04', name: ubuntu26 }
+          - { image: 'fedora:44', name: fedora44 }
+          - { image: 'archlinux:base', name: arch }
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - name: Install build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          if command -v pacman; then
+            pacman -Syu --noconfirm --needed git base-devel python python-pip
+          elif command -v dnf; then
+            dnf -y install git python3 python3-pip rpm-build
+          else
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y git python3 python3-venv
+          fi
+      - uses: actions/checkout@v6
+      - run: bash packaging/native.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isai-${{ matrix.name }}
+          path: dist/native/*
+          if-no-files-found: error

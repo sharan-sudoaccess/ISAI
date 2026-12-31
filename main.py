@@ -197,7 +197,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="confirm --clear-cache or --prune-cache (default is a dry run)",
     )
     parser.add_argument("--demo", action="store_true", help="silent offline preview")
-    parser.add_argument("--version", action="version", version="%(prog)s 0.26.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.27.0")
     local = parser.add_mutually_exclusive_group()
     local.add_argument(
         "--lrc", type=Path, help="load a local timed file for the first track or demo"

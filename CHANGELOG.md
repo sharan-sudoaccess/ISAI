@@ -2,6 +2,11 @@
 
 [Release downloads](https://github.com/sharan-sudoaccess/ISAI/releases) · [Roadmap](docs/roadmap.md)
 
+## 0.27.0 preview
+
+- Added [shared installation](docs/system-install.md) under `/usr/local` and native packages for Arch Linux, Fedora 44 and Ubuntu 24.04 and 26.04.
+- Keep Wallust colors when album artwork changes. Each account follows its own palette.
+
 ## 0.26.0 preview
 
 - The default player now shows album art, lyrics, a clickable timeline and playback controls. Wide windows use two columns when a cover is available.

@@ -40,6 +40,10 @@ Press **?** for help and **q** to quit.
 
 ## Install
 
+**Sharing a computer?** [Install ISAI once for all users](docs/system-install.md)
+with an Ubuntu, Fedora or Arch package, or use `./install.sh --system`.
+Each account gets its own settings and Wallust colors.
+
 Use **Linux and Python 3.12+**. Choose your system packages below. Kitty
 supports artwork and shaped text. Other terminals use native text rendering.
 

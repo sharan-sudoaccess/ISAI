@@ -2,6 +2,7 @@
 .github/ISSUE_TEMPLATE/feature_request.md
 .github/dependabot.yml
 .github/pull_request_template.md
+.github/workflows/native.yml
 .github/workflows/test.yml
 .gitignore
 CHANGELOG.md
@@ -86,6 +87,7 @@ docs/screenshots/visuals-menu.png
 docs/screenshots/wide.png
 docs/screenshots/widget.png
 docs/sequence-diagram.md
+docs/system-install.md
 docs/themes.md
 docs/widgets.md
 examples/lagoon.yaml
@@ -109,6 +111,9 @@ lyrics/pipeline.py
 lyrics/sync.py
 lyrics/timing.py
 main.py
+packaging/native.sh
+packaging/stage.sh
+packaging/system.sh
 providers/__init__.py
 providers/_client.py
 providers/base.py

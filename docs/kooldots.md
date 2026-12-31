@@ -6,6 +6,12 @@ ISAI is an independent project. You can try it without changing your dots.
 These steps use the v0.26.0 preview or a checkout of this branch. Keep
 the source folder for recovery. Use your existing compositor and bar.
 
+## Shared computers
+
+An administrator can [install ISAI once](system-install.md) for all users.
+If `command -v isai` already points to the shared launcher, skip the standalone
+installation and use the KoolDots shortcut example or manual snippets.
+
 ## Try it first
 
 From the extracted source directory, run the package hint and review
