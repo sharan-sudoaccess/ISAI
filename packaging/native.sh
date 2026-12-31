@@ -34,7 +34,7 @@ Version: $version
 Release: 1%{?dist}
 Summary: Synchronized lyrics for MPRIS players in Kitty
 License: MIT
-Requires: python(abi) = $abi, kitty, playerctl, fontconfig, cairo, pango, harfbuzz, google-noto-sans-fonts
+Requires: python(abi) = $abi, kitty, playerctl, fontconfig, cairo, pango, harfbuzz, google-noto-fonts-all
 AutoReqProv: no
 %global debug_package %{nil}
 %global __brp_python_bytecompile %{nil}

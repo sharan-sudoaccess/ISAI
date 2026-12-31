@@ -8,6 +8,10 @@ admin=()
 if (( EUID != 0 )); then admin=(sudo); fi
 case "${1:-}" in
   install)
+    /usr/bin/python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else "Python 3.12+ required")'
+    if ! command -v uv >/dev/null; then
+      /usr/bin/python3 -c 'import ensurepip, venv'
+    fi
     if [[ -e $app || -L $app || -e $launcher || -L $launcher ]]; then
       echo "Existing installation under /usr/local. Review it before installing." >&2
       exit 1
