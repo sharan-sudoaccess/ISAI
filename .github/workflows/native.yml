@@ -35,6 +35,23 @@ jobs:
           fi
       - uses: actions/checkout@v6
       - run: bash packaging/native.sh
+      - name: Verify packaged typography as an unprivileged user
+        shell: bash
+        run: |
+          set -euo pipefail
+          if command -v pacman; then
+            pacman -S --needed --noconfirm pango
+            bsdtar -xf dist/native/*.pkg.tar.zst -C / usr/lib/isai
+          elif command -v dnf; then
+            dnf -y install pango
+            rpm -i --nodeps dist/native/*.rpm
+          else
+            apt-get install -y libpangocairo-1.0-0
+            dpkg-deb -x dist/native/*.deb /
+          fi
+          cd /tmp
+          runuser -u nobody -- /usr/lib/isai/bin/python -I -c \
+            'from renderer.typography import available; assert available(), "Pango unavailable"'
       - uses: actions/upload-artifact@v4
         with:
           name: isai-${{ matrix.name }}

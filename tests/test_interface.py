@@ -218,3 +218,27 @@ def test_translated_footer_and_click_targets(
             assert any("\u0b80" <= ch <= "\u0bff" for ch in button)
         else:
             assert button.startswith("Esc")
+
+
+def test_first_widget_can_close_during_setup(
+    profile: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import socket
+
+    from wrappers.widget import listen, toggle
+
+    monkeypatch.setenv("WAYLAND_DISPLAY", profile.parent.name)
+
+    def cancel(*args: Any, listener: socket.socket, **kwargs: Any) -> bool:
+        toggle([], open_only=True)
+        assert listener.recv(16) == b"ping"
+        toggle([])
+        assert listener.recv(16) == b"quit"
+        return False
+
+    monkeypatch.setattr(main, "run_setup", cancel)
+    assert main.main(["--widget"]) == 0
+    assert not profile.exists()
+    with listen() as original:
+        assert main.main(["--widget"]) == 0
+        assert original.fileno() >= 0

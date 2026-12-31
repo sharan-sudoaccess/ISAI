@@ -2,6 +2,15 @@
 
 [Release downloads](https://github.com/sharan-sudoaccess/ISAI/releases) · [Roadmap](docs/roadmap.md)
 
+## 0.27.1 preview
+
+- System packages include the directories Pango needs to load its Python
+  bindings. Regular users can render shaped text without write access to the
+  installation directory.
+- The widget now accepts toggle requests during first-run setup. Toggling
+  closes setup without saving, and repeated `--open` requests keep one window.
+- Native package builds check Pango availability under an unprivileged account.
+
 ## 0.27.0 preview
 
 - Added [shared installation](docs/system-install.md) under `/usr/local` and native packages for Arch Linux, Fedora 44 and Ubuntu 24.04 and 26.04.

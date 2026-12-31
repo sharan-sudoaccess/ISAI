@@ -40,6 +40,11 @@ Press **?** for help and **q** to quit.
 
 ## Install
 
+[Download v0.27.1](https://github.com/sharan-sudoaccess/ISAI/releases/tag/v0.27.1)
+for Arch Linux, Fedora 44 or Ubuntu 24.04 and 26.04. This preview fixes Pango
+text shaping in shared installations and lets you close the first-run screen
+with the same shortcut that opened it.
+
 **Sharing a computer?** [Install ISAI once for all users](docs/system-install.md)
 with an Ubuntu, Fedora or Arch package, or use `./install.sh --system`.
 Each account gets its own settings and Wallust colors.
@@ -127,7 +132,7 @@ isai --toggle --player spotify --no-visualizer
 Run the same command again to close the widget. If a widget is already
 open, close it first to launch with different options.
 
-The [v0.26.0 preview](https://github.com/sharan-sudoaccess/ISAI/releases/tag/v0.26.0) includes the [responsive player](docs/screenshots/player-wide.png) by default.
+The [v0.27.1 preview](https://github.com/sharan-sudoaccess/ISAI/releases/tag/v0.27.1) includes the [responsive player](docs/screenshots/player-wide.png) by default.
 
 | Where you want lyrics | Command |
 | --- | --- |
@@ -240,7 +245,7 @@ Explore [all controls](docs/guide.md#controls), [themes](docs/guide.md#theme-gal
 
 ## Hyprland and Waybar
 
-**Using KoolDots?** The [v0.26.0 preview guide](docs/kooldots.md) covers
+**Using KoolDots?** The [v0.27.1 preview guide](docs/kooldots.md) covers
 setup, Rofi, fullscreen behavior, placement, optional autostart and removal.
 Use a checkout of this branch or the preview ZIP for the new commands.
 The v0.20.0 stable ZIP uses the [previous installer](https://github.com/sharan-sudoaccess/ISAI/blob/v0.20.0/integrations/README.md).

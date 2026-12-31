@@ -5,6 +5,7 @@ from __future__ import annotations
 import codecs
 import os
 import select
+import socket
 import sys
 import termios
 import time
@@ -240,12 +241,20 @@ class Welcome:
         return frame
 
 
-def run_setup(screen: Screen, draft: Welcome, path: Path, *, standalone: bool) -> bool:
+def run_setup(
+    screen: Screen,
+    draft: Welcome,
+    path: Path,
+    *,
+    standalone: bool,
+    listener: socket.socket | None = None,
+) -> bool:
     fd = sys.stdin.fileno()
     saved = termios.tcgetattr(fd)
     decoder = InputDecoder()
     utf8 = codecs.getincrementaldecoder("utf-8")("replace")
     frame = None
+    inputs = [fd] if listener is None else [fd, listener.fileno()]
     try:
         screen.enter(mouse=True)
         tty.setcbreak(fd)
@@ -254,7 +263,11 @@ def run_setup(screen: Screen, draft: Welcome, path: Path, *, standalone: bool) -
                 frame = draft.frame(*screen.size(), standalone=standalone)
                 screen.repaint(frame)
             chunk = b""
-            if select.select([fd], [], [], 0.1)[0]:
+            ready = select.select(inputs, [], [], 0.1)[0]
+            if listener is not None and listener.fileno() in ready:
+                if listener.recv(16) == b"quit":
+                    return False
+            if fd in ready:
                 chunk = os.read(fd, 256)
                 if not chunk:
                     return False

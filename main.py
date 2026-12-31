@@ -8,10 +8,12 @@ threads with dependency injection, then runs until the user quits.
 from __future__ import annotations
 
 import argparse
+import errno
 import os
 import queue
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import threading
@@ -197,7 +199,7 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         help="confirm --clear-cache or --prune-cache (default is a dry run)",
     )
     parser.add_argument("--demo", action="store_true", help="silent offline preview")
-    parser.add_argument("--version", action="version", version="%(prog)s 0.27.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.27.1")
     local = parser.add_mutually_exclusive_group()
     local.add_argument(
         "--lrc", type=Path, help="load a local timed file for the first track or demo"
@@ -420,10 +422,9 @@ class CompositionRoot:
         self._settings = _with_visuals(settings, self._args)
         return self._settings
 
-    def run(self) -> int:
+    def run(self, listener: socket.socket | None = None) -> int:
         """Start all service threads and wait for shutdown."""
         services = self.build_services()
-        listener = listen() if self._args.widget else None
         threads: list[threading.Thread] = []
         failures: list[Exception] = []
 
@@ -472,8 +473,6 @@ class CompositionRoot:
                     except BlockingIOError:
                         continue
         finally:
-            if listener is not None:
-                listener.close()
             for thread in threads:
                 thread.join(timeout=2.0)
             self._lyrics_wrapper.close()
@@ -696,6 +695,21 @@ def main(argv: list[str] | None = None) -> int:
         print("Active:", ", ".join(_policy(settings, args).current.providers) or "disabled")
         return 0
 
+    # Own one endpoint throughout onboarding and normal playback.
+    if args.widget and not args.check:
+        try:
+            listener = listen()
+        except OSError as exc:
+            if exc.errno == errno.EADDRINUSE:
+                return 0
+            print(f"Widget failed: {exc}", file=sys.stderr)
+            return 1
+        with listener:
+            return _session(args, settings, listener)
+    return _session(args, settings, None)
+
+
+def _session(args: argparse.Namespace, settings: Settings, listener: socket.socket | None) -> int:
     fresh = (
         args.preferences is not None and not args.preferences.exists() and not args.config.exists()
     )
@@ -721,7 +735,13 @@ def main(argv: list[str] | None = None) -> int:
             draft.visualizer = args.visualizer
             draft.locked |= {3}
         screen = Screen(KittyWrapper(sys.stdout), LogManager(CACHE_DIR / "logs", enabled=False))
-        if not run_setup(screen, draft, args.preferences, standalone=args.setup) or args.setup:
+        if listener is None:
+            accepted = run_setup(screen, draft, args.preferences, standalone=args.setup)
+        else:
+            accepted = run_setup(
+                screen, draft, args.preferences, standalone=args.setup, listener=listener
+            )
+        if not accepted or args.setup:
             return 0
         # The choices made in setup take precedence over its initial suggestion.
         args.ui_language = None
@@ -777,7 +797,7 @@ def main(argv: list[str] | None = None) -> int:
             print("Run inside an interactive terminal.", file=sys.stderr)
             return 1
         root = CompositionRoot(settings, log, args)
-        return root.run()
+        return root.run(listener) if listener is not None else root.run()
     except MusicAestheticError as exc:
         log.error("fatal error", error=str(exc))
         print(f"fatal: {exc}", file=sys.stderr)

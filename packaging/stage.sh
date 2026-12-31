@@ -22,6 +22,12 @@ else
   "$python" -m venv "$builder"
   "$builder/bin/python" -m pip install --no-compile --target "$site" "$root"
 fi
+# Both CFFI modules call mkdir(exist_ok=True) on import. Ship these
+# directories so an unprivileged user never needs write access to /usr.
+for module in pangocffi pangocairocffi; do
+  install -d -m755 "$site/$module/_generated"
+  touch "$site/$module/_generated/__init__.py"
+done
 rm -rf "$site/bin"
 find "$site" -name direct_url.json -delete
 install -m644 "$root/LICENSE" "$app/LICENSE"
